@@ -14,7 +14,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="Projets perso · Guillaume Harel">
-<meta property="og:description" content="Petits outils web gratuits : Hometastic, Fournée, Tea Time, Piscine, Bacchus.">
+<meta property="og:description" content="Petits outils web gratuits : Hometastic, Fournée, Tea Time, Piscine, Bacchus, Horizon.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,6 +30,7 @@
   --wine: #9E1B4F;
   --home: #22416A;
   --fournee: #B4532A;
+  --horizon: #1E5D6C;
   --bg: var(--paper);
   --fg: var(--ink);
   --sub: var(--muted);
@@ -255,6 +256,10 @@ g:nth-child(2) > .wave { animation-duration: 3s; animation-direction: reverse; }
   30% { transform: translateY(-1px); }
   45% { transform: translateY(-3px) rotate(-3deg); }
 }
+/* Horizon : le soleil se lève au-dessus de l’horizon puis redescend */
+.soleil { transform-box: view-box; }
+.row:hover .soleil, .row:focus-visible .soleil { animation: soleil 2.4s var(--ease) infinite; }
+@keyframes soleil { 0%, 100% { transform: none; } 50% { transform: translateY(-7px); } }
 
 /* Footer */
 .foot {
@@ -309,10 +314,10 @@ g:nth-child(2) > .wave { animation-duration: 3s; animation-direction: reverse; }
 
   <main>
     <section class="hero">
-      <h1 class="title reveal" style="--i:1">Projets<br>perso<span class="dot" aria-hidden="true"></span><sup>(05)</sup></h1>
+      <h1 class="title reveal" style="--i:1">Projets<br>perso<span class="dot" aria-hidden="true"></span><sup>(06)</sup></h1>
       <div class="lead reveal" style="--i:2">
         <span class="mono">2026</span>
-        <p>Petits outils web pour le quotidien&nbsp;: tenir le foyer, cuisiner la semaine d’avance, progresser en anglais, entretenir sa piscine et estimer son alcoolémie. Gratuits, sans compte, ils tournent dans le navigateur.</p>
+        <p>Petits outils web pour le quotidien&nbsp;: tenir le foyer, cuisiner la semaine d’avance, progresser en anglais, entretenir sa piscine, estimer son alcoolémie et faire de vraies pauses devant l’écran. Gratuits, sans compte, ils tournent dans le navigateur.</p>
       </div>
     </section>
 
@@ -413,6 +418,24 @@ g:nth-child(2) > .wave { animation-duration: 3s; animation-direction: reverse; }
             <span class="desc">Estimer son taux d’alcoolémie à partir de ses consommations, avec la formule de Widmark.</span>
           </span>
           <span class="tags mono"><span class="tag">Calculateur</span><span class="tag">Santé</span></span>
+          <svg class="arrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 29L29 11M14 11H29V26" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+        </a>
+      </li>
+      <li class="reveal" style="--i:8">
+        <a class="row" href="https://gharel.github.io/horizon/">
+          <span class="num mono">06</span>
+          <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true">
+            <defs><clipPath id="c-sun"><rect width="64" height="38"/></clipPath></defs>
+            <rect width="64" height="64" rx="14" fill="var(--horizon)"/>
+            <g clip-path="url(#c-sun)"><circle class="soleil" cx="32" cy="38" r="13" fill="#F2F0EA"/></g>
+            <path d="M10 39H54" stroke="#F2F0EA" stroke-width="4" stroke-linecap="round"/>
+            <path d="M19 48H45" stroke="#F2F0EA" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <span class="body">
+            <span class="name">Horizon</span>
+            <span class="desc">Des pauses devant l’écran&nbsp;: regarder au loin, se lever, couper vraiment, avec du yoga de bureau illustré et de la respiration guidée.</span>
+          </span>
+          <span class="tags mono"><span class="tag">Bien-être</span><span class="tag">Installable</span></span>
           <svg class="arrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 29L29 11M14 11H29V26" fill="none" stroke="currentColor" stroke-width="3"/></svg>
         </a>
       </li>
