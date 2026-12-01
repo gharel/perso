@@ -113,7 +113,7 @@ Jamais plus de 600. Casse de phrase partout : **aucun surtitre en capitales**, a
 
 | Élément | Valeur |
 |---|---|
-| Hauteur des contrôles | 36 px à la souris, 44 px au doigt (`pointer: coarse`), petit 32 / 40 px |
+| Hauteur des contrôles | 36 px à la souris (petit 32 px), 44 px au doigt pour toutes les tailles (`pointer: coarse`) |
 | Rayon des contrôles (boutons, champs, onglets) | 8 px (`--radius-md`) |
 | Rayon des cartes, dialogues, tuiles | 14 px (`--radius-xl`) |
 | Rayon des pastilles et badges | 12 px, jamais 999px (une pastille sur deux lignes reste un rectangle arrondi) |
