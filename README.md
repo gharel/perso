@@ -19,6 +19,10 @@ Page d'index de mes projets perso : petits outils web gratuits et sans compte.
 - `logo.svg` : le logo « gh. » (Syne 800 vectorisé, point vert acide), aussi utilisé comme favicon.
 - `apple-touch-icon.png` : icône 180 px pour l'écran d'accueil iOS.
 
+## Socle commun des applis
+
+`socle/socle-shadcn.css` est le fichier maître du socle commun des six applis (shadcn/ui en CSS pur : jetons clair et sombre, Geist, contrôles, cartes, onglets, badges, alertes). Chaque appli en garde une copie identique et ne pose que sa couleur de marque ; une modification se fait ici puis se recopie dans les six dépôts. L’audit et la liste des corrections sont dans `docs/harmonisation-shadcn.md`. Ni l’un ni l’autre n’est publié (liste blanche du workflow).
+
 ## Ajouter un projet
 
 Copier un bloc `<li>` de la liste `.index` dans `index.html`, changer le lien, le numéro, le glyphe SVG, le nom, la description et les tags, puis mettre à jour le compteur `(07)` du titre, la phrase d'introduction et `og:description`.
