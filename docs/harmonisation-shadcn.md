@@ -41,24 +41,24 @@ Fichier maître `perso/socle/socle-shadcn.css`, recopié tel quel dans chaque ap
 - Champs ramenés à 36/44 px, rayon 8 px ; boutons pilules en boutons shadcn.
 - « Devise » et autres choix exclusifs en onglets shadcn.
 - « Restaurer une sauvegarde » en bouton fantôme.
-- Titres DM Sans 800 en Geist 600.
+- Titres DM Sans 800 en Inter 600.
 
 ### Fournée
-- Fraunces et Figtree remplacés par Geist ; titres en 600.
+- Fraunces et Figtree remplacés par Inter ; titres en 600.
 - Surtitres « FOURNÉE », « CE SOIR · 19 H 30 », « SESSION PRÉVUE », « LUN. », « MIDI », « SOIR » en casse de phrase atténuée ; surtitre « Fournée » retiré au-dessus du titre (le nom est déjà dans l’en-tête).
 - Cartes « Ce soir » et « Session » sans dégradé ni filet : cartes standard, l’état porté par une icône et un badge.
 - Compteurs (repas couverts, portions, articles) en cartes de statistique shadcn : libellé atténué puis valeur 24 px 600.
 - « Ajouter un plat » en bouton contour ; sélecteur « Foyer » en groupe − 2 +.
 
 ### Tea Time
-- Nunito remplacée par Geist ; bouton en relief remplacé par le bouton principal plat ; couleur de marque vert thé (la sarcelle se confondait avec le bleu pétrole d’Horizon).
+- Nunito remplacée par Inter ; bouton en relief remplacé par le bouton principal plat ; couleur de marque vert thé (la sarcelle se confondait avec le bleu pétrole d’Horizon).
 - Carte d’accueil sans halo ni dégradé.
 - Niveaux A1-C2 : badge doux au lieu des blocs saturés (le violet B2 devient bleu) ; onglet de niveau choisi et badges pas encore gagnés lisibles (contraste AA).
 - Bouton de thème déplacé dans l’en-tête, en icône, comme les autres applis.
 - Barre latérale : élément actif neutre (`--accent`) et 500.
 
 ### Piscine
-- Police système remplacée par Geist auto-hébergée (CSP inchangée : `font-src 'self'`).
+- Police système remplacée par Inter auto-hébergée (CSP inchangée : `font-src 'self'`).
 - En-tête ajouté : icône d’appli, nom, bouton de thème.
 - Interrupteur « Mode avancé » au format shadcn ; replis « Calculer le volume » et « Précautions » en accordéon avec chevron.
 - Unités collées aux champs en groupe de champ shadcn ; résultat en `Alert`.
@@ -73,7 +73,7 @@ Fichier maître `perso/socle/socle-shadcn.css`, recopié tel quel dans chaque ap
 - Nombres à la française : « 0,15 g/L/h », « 0,5 g/L », « 2 h 35 ».
 
 ### Horizon
-- Manrope remplacée par Geist ; pilules cyan en boutons shadcn ; icône du thème système en demi-cercle (règle commune), plus l’ordinateur.
+- Manrope remplacée par Inter ; pilules cyan en boutons shadcn ; icône du thème système en demi-cercle (règle commune), plus l’ordinateur.
 - Navigation : barre latérale à partir de 900 px, onglets en bas sur téléphone (Aujourd’hui, Exercices, Respirer, Bilan, Poste) et Réglages en icône dans l’en-tête : fini les trois lignes de pilules.
 - Surtitres « PROCHAIN RAPPEL », « MA JOURNÉE » en casse de phrase.
 - « Prochain rappel » sorti de sa carte imbriquée.
