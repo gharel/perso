@@ -155,3 +155,22 @@ Ensuite, côté code (je m’en charge) :
 2. **Tea Time** : un bouton « Installer » comme Hometastic ? Le manifeste existe déjà.
 3. **Socle** : contrôles de 44 px au doigt partout (`--control-h-sm`) ?
 4. **Hometastic** : votre `main` local a un commit de retard. Le commit « mise en page adaptée aux grands écrans » n’existe que dans le worktree d’une autre session. Faire un `git pull` quand cette session est finie.
+
+## 4. Suivi des corrections (1er décembre, après l’audit)
+
+Tout le plan est corrigé, commité, poussé et publié, sauf les points listés plus bas. Chaque appli a été revérifiée dans le navigateur à 360, 390 et 1440 px, en clair et en sombre.
+
+| Appli      | Commits                           | Points notables                                                                                                                                                                                                                          |
+| ---------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Socle      | `1b83b70`, `85f32b9` (perso)      | `--control-h-sm` à 44 px au doigt ; anneau de focus des champs à 50 % ; chevron des `.ui-select` conservé en sombre (`background-color`). Recopié dans les six applis, Fournée et Horizon compris.                                         |
+| Piscine    | `e81bea6` … `1b5bf49`, `f996efd`  | Changer d’unité garde la mesure saisie ; pH à remesurer quand le TAC est à corriger ; bornes de saisie documentées dans le README ; composants du socle (`ui-card`, `ui-alert`…) ; numéros de cartes retirés. Doses justes inchangées. |
+| Bacchus    | `3313c00` … `0388738`, `7e618d9`  | Poids saisi en texte, taux affiché seulement entre 30 et 200 kg ; heures (48 h), volume (300 cL) et degré bornés ; badge « 0,5 g/L ou plus » jugé sur le taux affiché ; avertissement près du résultat.                             |
+| Tea Time   | `1edca2e` … `eac6960`, `4bdb24e`  | Lien d’évitement, bandeau de leçon, case à trou, erreurs du micro en français ; boutons Écouter et Parler plats à la couleur de marque ; réglages au style du socle ; thème dans `skazy-outils:theme` (avec reprise du réglage existant) ; AGENTS.md. |
+| Hometastic | `00aa613` … `4d67e1a`, `452599d`  | Écrans Rejoindre et premier lancement avec en-tête ; pilules à 8 px d’écart ; listes déroulantes du socle ; manifeste neutre ; `FIREBASE_CONFIG` accepte l’objet de la console, et le build échoue si elle est invalide ; docs (décisions 76 à 78). |
+
+Pas fait, volontairement ou faute d’accord :
+
+- **Bacchus** : pas de seuil de 0,2 g/L, car la réglementation calédonienne n’est pas vérifiée. Les onglets Homme et Femme font 38 px dans un conteneur de 44 px, comme les onglets shadcn.
+- **Tea Time** : pas de bouton « Installer ». Le bleu `--info` est gardé pour l’aide et les cartes françaises du Memory.
+- **Hometastic** : sur ordinateur, le bouton « + » flottant peut encore couvrir une ligne en cours de défilement. Le supprimer demande de déplacer « Ajouter » dans la barre latérale à partir de 900 px. La maquette `/maquette/` n’a pas été refaite.
+- **Firebase** : les étapes de la section 1 restent à faire par vous.
