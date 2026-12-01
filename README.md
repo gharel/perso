@@ -21,7 +21,7 @@ Page d'index de mes projets perso : petits outils web gratuits et sans compte.
 
 ## Socle commun des applis
 
-`socle/socle-shadcn.css` est le fichier maître du socle commun des six applis (shadcn/ui en CSS pur : jetons clair et sombre, Geist, contrôles, cartes, onglets, badges, alertes). Chaque appli en garde une copie identique et ne pose que sa couleur de marque ; une modification se fait ici puis se recopie dans les six dépôts. L’audit et la liste des corrections sont dans `docs/harmonisation-shadcn.md`. Ni l’un ni l’autre n’est publié (liste blanche du workflow).
+`socle/socle-shadcn.css` est le fichier maître du socle commun des six applis (shadcn/ui en CSS pur : jetons clair et sombre, Inter, contrôles, cartes, onglets, badges, alertes). Chaque appli en garde une copie identique et ne pose que sa couleur de marque ; une modification se fait ici puis se recopie dans les six dépôts. L’audit et la liste des corrections sont dans `docs/harmonisation-shadcn.md`. Ni l’un ni l’autre n’est publié (liste blanche du workflow).
 
 ## Ajouter un projet
 
