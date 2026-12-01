@@ -4,448 +4,315 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projets perso · Guillaume Harel</title>
-<meta name="description" content="Les projets perso de Guillaume Harel : petits outils web gratuits et sans compte.">
+<meta name="description" content="Six petits outils web gratuits et sans compte : Hometastic, Fournée, Tea Time, Piscine, Bacchus, Horizon.">
 <meta name="color-scheme" content="light dark">
-<!-- La page a son propre thème sombre : on bloque les « modes nuit » forcés
-     (Dark Reader, mode nuit de Brave iOS…) qui le dénaturent. -->
+<!-- La page a son propre thème sombre : on bloque les « modes nuit » forcés (Dark Reader, mode nuit de Brave iOS). -->
 <meta name="darkreader-lock">
-<meta name="theme-color" content="#F2F0EA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="Projets perso · Guillaume Harel">
-<meta property="og:description" content="Petits outils web gratuits : Hometastic, Fournée, Tea Time, Piscine, Bacchus, Horizon.">
+<meta property="og:description" content="Six petits outils web gratuits et sans compte : Hometastic, Fournée, Tea Time, Piscine, Bacchus, Horizon.">
 <meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  // Thème commun aux outils de gharel.github.io : choix explicite posé avant l'affichage
+  try { var t = JSON.parse(localStorage.getItem("skazy-outils:theme")); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="preload" href="polices/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="socle/socle-shadcn.css">
 <style>
+/* Page perso : socle commun des applis (socle/socle-shadcn.css) + mise en page propre. Couleurs en jetons. */
+@font-face {
+  font-family: 'Inter Variable'; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url(polices/inter-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter Variable'; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url(polices/inter-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
 :root {
-  --paper: #F2F0EA;
-  --ink: #121212;
-  --muted: #5E5C57;
-  --lime: #C6F432;
-  --pool: #2F5BFF;
-  --tea: #FF6B2C;
-  --wine: #9E1B4F;
-  --home: #22416A;
-  --fournee: #B4532A;
-  --horizon: #1E5D6C;
-  --bg: var(--paper);
-  --fg: var(--ink);
-  --sub: var(--muted);
-  --grain-blend: multiply;
-  --grain-opacity: .10;
-  --on-fg-accent: var(--lime);
-  --display: "Syne", "Helvetica Neue", Arial, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
-  --gutter: clamp(16px, 4vw, 56px);
-  --ease: cubic-bezier(.2, .8, .2, 1);
-  color-scheme: light dark;
+  --marque: oklch(0.205 0 0);
+  --marque-sombre: oklch(0.922 0 0);
+  --gh: #c6f432; /* le point vert acide du logo « gh. » */
+  --bezel: oklch(0.205 0 0);
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: var(--ink);
-    --fg: var(--paper);
-    --sub: #A9A69E;
-    --grain-blend: screen;
-    --grain-opacity: .06;
-    --on-fg-accent: var(--ink);
-  }
-}
-:root[data-theme="dark"] {
-  --bg: var(--ink);
-  --fg: var(--paper);
-  --sub: #A9A69E;
-  --grain-blend: screen;
-  --grain-opacity: .06;
-  --on-fg-accent: var(--ink);
-}
+:root[data-theme='dark'] { --bezel: oklch(0.32 0 0); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --bezel: oklch(0.32 0 0); } }
 
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--display);
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 10;
-  opacity: var(--grain-opacity);
-  mix-blend-mode: var(--grain-blend);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
+* { box-sizing: border-box; }
+body { margin: 0; font-size: 16px; line-height: 1.5; }
 a { color: inherit; text-decoration: none; }
-:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
-.mono {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-}
-.wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: 24px; }
+@media (max-width: 640px) { .wrap { padding-inline: 16px; } }
 
-/* Header */
-.top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-block: 28px;
-}
-.brand { display: flex; align-items: center; gap: 14px; }
-.logo { width: 48px; height: 48px; display: block; }
-.logo .tile { fill: var(--fg); }
-.logo .letters { fill: var(--bg); }
-.logo .dot { fill: var(--lime); transition: transform .5s var(--ease); }
-.brand:hover .logo .dot { transform: translateY(-4px); }
-.top-link { display: inline-flex; align-items: center; gap: 6px; padding: 8px 0; }
-.top-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* En-tête */
+.entete { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--border); background: color-mix(in oklab, var(--background) 88%, transparent); backdrop-filter: blur(12px); }
+.logo { width: 28px; height: 28px; flex: none; }
+.logo .tuile { fill: var(--foreground); }
+.logo .lettres { fill: var(--background); }
+.logo .point { fill: var(--gh); transition: transform 0.4s var(--ease); }
+.ui-appbar__brand:hover .logo .point { transform: translateY(-4px); }
 
-/* Hero */
-.hero { padding-block: clamp(40px, 9vw, 120px) clamp(32px, 6vw, 72px); }
-.title {
-  margin: 0;
-  font-size: clamp(54px, 13.5vw, 184px);
-  line-height: .86;
-  letter-spacing: -.045em;
-  font-weight: 800;
+/* Héros : titre, chapeau, chiffres */
+.heros { padding-block: clamp(48px, 9vw, 104px) clamp(32px, 5vw, 56px); }
+h1 { margin: 0; font-size: clamp(40px, 7vw, 72px); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
+h1 .point { display: inline-block; width: 0.16em; height: 0.16em; margin-left: 0.04em; border-radius: 50%; background: var(--gh); box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 12%, transparent); }
+.chapeau { margin: 20px 0 0; max-width: 56ch; font-size: clamp(17px, 1.6vw, 19px); line-height: 1.55; color: var(--muted-foreground); }
+.chiffres { display: grid; grid-template-columns: repeat(4, minmax(0, max-content)); gap: 0; margin: 32px 0 0; padding: 0; list-style: none; border: 1px solid var(--border); border-radius: var(--radius-xl); width: fit-content; max-width: 100%; }
+.chiffres li { display: grid; gap: 2px; padding: 14px 24px; }
+.chiffres li + li { border-left: 1px solid var(--border); }
+.chiffres strong { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.chiffres span { font-size: 13px; color: var(--muted-foreground); }
+@media (max-width: 640px) {
+  .chiffres { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .chiffres li:nth-child(3) { border-left: 0; }
+  .chiffres li:nth-child(n + 3) { border-top: 1px solid var(--border); }
 }
-.title .dot {
-  display: inline-block;
-  width: max(.17em, 12px);
-  height: max(.17em, 12px);
-  margin-left: .03em;
-  border-radius: 50%;
-  background: var(--lime);
-}
-.title sup {
-  font-family: var(--mono);
-  font-size: max(12px, .075em);
-  letter-spacing: .04em;
-  font-weight: 500;
-  vertical-align: top;
-  position: relative;
-  top: .5em;
-  margin-left: .2em;
-}
-.lead {
-  display: grid;
-  grid-template-columns: minmax(120px, 1fr) minmax(0, 3fr);
-  gap: 24px;
-  margin-top: clamp(32px, 5vw, 64px);
-}
-.lead p {
-  margin: 0;
-  font-size: clamp(18px, 2vw, 26px);
-  line-height: 1.35;
-  letter-spacing: -.015em;
-  font-weight: 500;
-  max-width: 34ch;
-}
-.lead .mono { color: var(--sub); padding-top: .4em; }
 
-/* Index */
-.index { list-style: none; margin: 0; padding: 0; position: relative; }
-/* Filets séparateurs en pleine largeur, épaisseur entière : ils prolongent
-   le fond de survol sans créer de marche à ses bords. */
-.index li { position: relative; }
-.index li::after, .index::after {
-  content: "";
-  position: absolute;
-  left: calc(50% - 50vw);
-  right: calc(50% - 50vw);
-  height: 2px;
-  background: var(--fg);
-  pointer-events: none;
-}
-.index li::after { top: 0; }
-.index::after { bottom: 0; }
-.row {
-  --c: var(--fg);
-  display: grid;
-  grid-template-columns: 56px 96px minmax(0, 1fr) auto 48px;
-  grid-template-areas: "num glyph body tags arrow";
-  align-items: center;
-  gap: clamp(16px, 2.4vw, 32px);
-  padding: clamp(18px, 2.6vw, 30px) clamp(8px, 1.4vw, 20px);
-  position: relative;
-  isolation: isolate;
-  transition: color .35s var(--ease);
-}
-.row::before {
-  content: "";
-  position: absolute;
-  inset: 0 calc(50% - 50vw);
-  z-index: -1;
-  background: var(--fg);
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform .45s var(--ease);
-}
-.row:hover, .row:focus-visible { color: var(--bg); }
-.row:hover::before, .row:focus-visible::before { transform: scaleY(1); transform-origin: top; }
-.num { grid-area: num; align-self: start; padding-top: .9em; }
-.glyph { grid-area: glyph; width: 96px; height: 96px; display: block; transition: transform .5s var(--ease); }
-.row:hover .glyph { transform: rotate(-6deg) scale(1.04); }
-.body { grid-area: body; min-width: 0; }
-.name {
-  display: block;
-  font-size: clamp(26px, 5vw, 68px);
-  line-height: .95;
-  letter-spacing: -.04em;
-  font-weight: 800;
-  transition: transform .5s var(--ease);
-}
-.row:hover .name { transform: translateX(10px); }
-.desc {
-  display: block;
-  margin-top: 10px;
-  font-size: clamp(15px, 1.35vw, 18px);
-  line-height: 1.4;
-  color: var(--sub);
-  max-width: 46ch;
-  transition: color .35s var(--ease);
-}
-.row:hover .desc, .row:focus-visible .desc { color: inherit; opacity: .78; }
-.tags { grid-area: tags; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 260px; }
-.tag { border: 1.5px solid currentColor; border-radius: 999px; padding: 4px 10px 3px; white-space: nowrap; }
-.arrow { grid-area: arrow; width: 40px; height: 40px; justify-self: end; transition: transform .45s var(--ease), color .35s; }
-.row:hover .arrow, .row:focus-visible .arrow { transform: translate(4px, -4px); color: var(--on-fg-accent); }
+/* Grille bento : Hometastic large, quatre étroites, Horizon en écran d'ordinateur */
+.grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+/* Icône d'une seule couleur : tuile de la marque, dessin blanc (presque noir en sombre, sur la tuile claire) */
+.carte { --c: var(--c-clair); --sur-c: #fff; min-width: 0; }
+:root[data-theme='dark'] .carte { --c: var(--c-sombre); --sur-c: oklch(0.205 0 0); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .carte { --c: var(--c-sombre); --sur-c: oklch(0.205 0 0); } }
+.carte > a { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-xl); background: var(--card); box-shadow: var(--shadow-sm); transition: border-color var(--duree) var(--ease), transform 0.3s var(--ease); }
+.carte > a:hover { border-color: color-mix(in oklab, var(--c) 45%, var(--border)); transform: translateY(-2px); }
+.carte--large { grid-column: span 2; }
+.carte--ecran { grid-column: 1 / -1; }
+.carte--large > a, .carte--ecran > a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
 
-/* Glyph micro-animations */
-.wave { animation: wave 2.4s linear infinite; animation-play-state: paused; }
+.infos { display: flex; flex-direction: column; gap: 12px; padding: 20px 20px 22px; }
+.carte--large .infos, .carte--ecran .infos { padding: 28px; justify-content: center; }
+.infos-tete { display: flex; align-items: center; gap: 12px; }
+.icone { width: 40px; height: 40px; flex: none; }
+.carte--large .icone, .carte--ecran .icone { width: 48px; height: 48px; }
+.infos h2 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+.carte--large h2, .carte--ecran h2 { font-size: 24px; letter-spacing: -0.02em; }
+.infos p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted-foreground); }
+.carte--large .infos p, .carte--ecran .infos p { font-size: 15px; max-width: 42ch; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.carte--large .badges, .carte--ecran .badges { margin-top: 4px; }
+.fleche { width: 18px; height: 18px; margin-left: auto; fill: none; stroke: var(--muted-foreground); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s var(--ease), stroke 0.3s var(--ease); }
+.carte > a:hover .fleche { stroke: var(--foreground); transform: translate(3px, -3px); }
+
+/* Scène : la teinte de l'appli, et son vrai écran qui dépasse du bas */
+.scene { position: relative; order: -1; height: 260px; overflow: hidden; background: color-mix(in oklab, var(--c) 13%, var(--card)); border-bottom: 1px solid var(--border); }
+.carte--large .scene, .carte--ecran .scene { order: 0; height: 100%; min-height: 340px; border-bottom: 0; border-left: 1px solid var(--border); }
+.telephone { position: absolute; left: 50%; top: 32px; width: 200px; padding: 6px; border-radius: 30px; background: var(--bezel); box-shadow: var(--shadow-lg); transform: translateX(-50%); transition: transform 0.5s var(--ease); }
+.carte--large .telephone { top: 40px; width: 230px; }
+.telephone-ecran { overflow: hidden; border-radius: 24px; aspect-ratio: 390 / 844; background: var(--background); }
+.carte > a:hover .telephone { transform: translate(-50%, -14px); }
+.fenetre { position: absolute; left: 32px; top: 40px; width: 780px; border-radius: 12px; overflow: hidden; background: var(--background); border: 1px solid var(--border); box-shadow: var(--shadow-lg); transition: transform 0.5s var(--ease); }
+.carte > a:hover .fenetre { transform: translateY(-12px); }
+.fenetre-barre { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-bottom: 1px solid var(--border); background: var(--muted); }
+.fenetre-barre i { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in oklab, var(--foreground) 18%, var(--muted)); }
+.fenetre-barre span { margin-left: 12px; font-size: 12px; color: var(--muted-foreground); }
+.fenetre-ecran { aspect-ratio: 1280 / 800; }
+.scene img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.sombre { display: none !important; }
+:root[data-theme='dark'] .clair { display: none !important; }
+:root[data-theme='dark'] .sombre { display: block !important; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .clair { display: none !important; }
+  :root:not([data-theme='light']) .sombre { display: block !important; }
+}
+
+@media (max-width: 960px) {
+  .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .carte--large, .carte--ecran { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .grille { grid-template-columns: 1fr; }
+  .carte--large > a, .carte--ecran > a { display: flex; }
+  .carte--large .scene, .carte--ecran .scene { order: -1; height: 260px; min-height: 0; border-left: 0; border-bottom: 1px solid var(--border); }
+  .carte--large .infos, .carte--ecran .infos { padding: 20px; }
+  .carte--large .telephone { top: 32px; width: 200px; }
+  .fenetre { left: 16px; top: 32px; width: 560px; }
+}
+
+/* Icônes : les petites animations au survol (reprises de l'ancienne page) */
+.wave { animation: vague 2.4s linear infinite; animation-play-state: paused; }
 g:nth-child(2) > .wave { animation-duration: 3s; animation-direction: reverse; }
-.row:hover .wave, .row:focus-visible .wave { animation-play-state: running; }
-@keyframes wave { to { transform: translateX(-20px); } }
-/* Tea Time : la vapeur, visible au repos, monte en boucle au survol */
+a:hover .wave { animation-play-state: running; }
+@keyframes vague { to { transform: translateX(-20px); } }
 .steam { transform-box: view-box; }
-.row:hover .steam, .row:focus-visible .steam { animation: steam 1.4s linear infinite; }
-.row:hover .steam:nth-of-type(2), .row:focus-visible .steam:nth-of-type(2) { animation-delay: -.7s; }
-@keyframes steam {
-  0% { opacity: 0; transform: translateY(7px); }
-  30%, 70% { opacity: 1; }
-  100% { opacity: 0; transform: translateY(-9px); }
-}
-/* Bacchus : « tchin-tchin », le verre se lève et oscille sur son pied */
+a:hover .steam { animation: vapeur 1.4s linear infinite; }
+a:hover .steam:nth-of-type(2) { animation-delay: -0.7s; }
+@keyframes vapeur { 0% { opacity: 0; transform: translateY(7px); } 30%, 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-9px); } }
 .glass { transform-box: view-box; transform-origin: 32px 52px; }
-.row:hover .glass, .row:focus-visible .glass { animation: tchin 1.6s var(--ease) infinite; }
-@keyframes tchin {
-  0%, 60%, 100% { transform: none; }
-  12% { transform: translateY(-4px) rotate(-10deg); }
-  24% { transform: translateY(-4px) rotate(8deg); }
-  36% { transform: translateY(-2px) rotate(-5deg); }
-  48% { transform: translateY(-1px) rotate(2deg); }
-}
-/* Hometastic : l’étoile scintille au-dessus de la maison */
+a:hover .glass { animation: tchin 1.6s var(--ease) infinite; }
+@keyframes tchin { 0%, 60%, 100% { transform: none; } 12% { transform: translateY(-4px) rotate(-10deg); } 24% { transform: translateY(-4px) rotate(8deg); } 36% { transform: translateY(-2px) rotate(-5deg); } 48% { transform: translateY(-1px) rotate(2deg); } }
 .star { transform-box: fill-box; transform-origin: center; }
-.row:hover .star, .row:focus-visible .star { animation: star 1.2s var(--ease) infinite; }
-@keyframes star { 0%, 100% { transform: none; } 50% { transform: scale(1.25) rotate(25deg); } }
-/* Fournée : le couvercle de la cocotte se soulève et retombe */
+a:hover .star { animation: etoile 1.2s var(--ease) infinite; }
+@keyframes etoile { 0%, 100% { transform: none; } 50% { transform: scale(1.25) rotate(25deg); } }
 .lid { transform-box: view-box; transform-origin: 48px 19px; }
-.row:hover .lid, .row:focus-visible .lid { animation: lid 1.4s var(--ease) infinite; }
-@keyframes lid {
-  0%, 60%, 100% { transform: none; }
-  15% { transform: translateY(-4px) rotate(-6deg); }
-  30% { transform: translateY(-1px); }
-  45% { transform: translateY(-3px) rotate(-3deg); }
-}
-/* Horizon : le soleil se lève au-dessus de l’horizon puis redescend */
+a:hover .lid { animation: couvercle 1.4s var(--ease) infinite; }
+@keyframes couvercle { 0%, 60%, 100% { transform: none; } 15% { transform: translateY(-4px) rotate(-6deg); } 30% { transform: translateY(-1px); } 45% { transform: translateY(-3px) rotate(-3deg); } }
 .soleil { transform-box: view-box; }
-.row:hover .soleil, .row:focus-visible .soleil { animation: soleil 2.4s var(--ease) infinite; }
+a:hover .soleil { animation: soleil 2.4s var(--ease) infinite; }
 @keyframes soleil { 0%, 100% { transform: none; } 50% { transform: translateY(-7px); } }
 
-/* Footer */
-.foot {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding-block: 28px 40px;
-  color: var(--sub);
-}
-.foot a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; }
+/* Pied */
+.pied { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 64px; padding-block: 24px 40px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted-foreground); }
+.pied a:hover { color: var(--foreground); text-decoration: underline; text-underline-offset: 4px; }
 
-/* Entrance */
-.reveal { animation: up .9s var(--ease) both; animation-delay: calc(var(--i, 0) * 90ms + 80ms); }
-@keyframes up { from { opacity: 0; transform: translateY(24px); } }
-
-@media (max-width: 860px) {
-  .row {
-    grid-template-columns: 72px minmax(0, 1fr) 32px;
-    grid-template-areas:
-      "glyph num arrow"
-      "glyph body arrow"
-      "glyph tags arrow";
-    align-items: start;
-    row-gap: 6px;
-  }
-  .num { padding-top: 0; }
-  .glyph { width: 72px; height: 72px; }
-  .tags { justify-content: flex-start; margin-top: 8px; max-width: none; }
-  .arrow { width: 28px; height: 28px; align-self: center; }
-  .lead { grid-template-columns: 1fr; gap: 12px; }
-  .row:hover .name { transform: none; }
-}
+/* Entrée du héros, une fois au chargement */
+.entree { animation: entree 0.7s var(--ease) both; animation-delay: calc(var(--i, 0) * 90ms + 60ms); }
+@keyframes entree { from { opacity: 0; transform: translateY(16px); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top reveal">
-    <a class="brand" href="./" aria-label="gh. Guillaume Harel, accueil">
-      <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
-        <rect class="tile" width="100" height="100" rx="24"/>
-        <path class="letters" d="M29.88 55.24Q25.46 55.24 22.6 54.51Q19.74 53.78 18.37 52.3Q17 50.82 17 48.58Q17 46.5 18.34 44.96Q19.68 43.42 22.52 42.55Q25.37 41.68 29.88 41.68Q30.78 41.68 31.71 41.68Q32.65 41.68 33.55 41.68H45.43V45.6Q43.41 45.69 41.34 45.4Q39.27 45.1 37.53 44.6L37.19 44.14Q38.59 44.57 39.85 45.26Q41.11 45.94 41.89 46.9Q42.66 47.87 42.66 49.21Q42.66 51.14 41.34 52.49Q40.02 53.84 37.21 54.54Q34.39 55.24 29.88 55.24ZM36.51 64.08V63.24Q36.51 62.3 35.68 62.13Q34.86 61.96 33.08 61.96H24.4Q22.2 61.96 20.84 61.65Q19.49 61.34 18.79 60.81Q18.09 60.28 17.86 59.64Q17.62 59.01 17.62 58.38Q17.62 57.05 18.62 56.28Q19.61 55.52 21.67 55.21Q23.72 54.9 26.89 54.9L29.88 55.24Q27.27 55.24 26.24 55.51Q25.21 55.77 25.21 56.55Q25.21 56.98 25.62 57.19Q26.02 57.39 26.71 57.39H35.88Q38.96 57.39 40.74 57.84Q42.51 58.29 43.24 59.36Q43.97 60.44 43.97 62.3V64.08ZM29.88 51.17Q31.93 51.17 33.19 50.84Q34.45 50.51 35.01 49.95Q35.57 49.39 35.57 48.71Q35.57 47.93 35.01 47.37Q34.45 46.81 33.21 46.5Q31.96 46.19 29.88 46.19Q27.83 46.19 26.55 46.5Q25.27 46.81 24.68 47.37Q24.09 47.93 24.09 48.71Q24.09 49.39 24.67 49.95Q25.24 50.51 26.52 50.84Q27.79 51.17 29.88 51.17ZM67.3 57.39V51.73Q67.3 50.33 66.74 49.36Q66.18 48.4 64.77 47.92Q63.35 47.43 60.77 47.43Q59.31 47.43 57.92 47.7Q56.54 47.96 55.43 48.34Q54.33 48.71 53.68 49.08L53.61 47.59Q53.74 47.12 54.47 46.17Q55.2 45.22 56.6 44.18Q58 43.14 60.13 42.41Q62.26 41.68 65.19 41.68Q67.02 41.68 68.73 42.02Q70.44 42.36 71.8 43.16Q73.15 43.95 73.96 45.29Q74.77 46.62 74.77 48.62V57.39ZM46.52 57.39V35.92H53.99V57.39Z"/>
-        <circle class="dot" cx="79.65" cy="54.03" r="3.35"/>
-      </svg>
-      <span class="mono">Guillaume Harel</span>
+<svg width="0" height="0" class="sprite" aria-hidden="true">
+  <symbol id="i-systeme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z"/></symbol>
+  <symbol id="i-soleil" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-lune" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+</svg>
+<header class="entete">
+  <div class="wrap ui-appbar">
+    <a class="ui-appbar__brand" href="./" aria-label="gh. Guillaume Harel, accueil">
+      <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect class="tuile" width="100" height="100" rx="24"/><path class="lettres" d="M29.88 55.24Q25.46 55.24 22.6 54.51Q19.74 53.78 18.37 52.3Q17 50.82 17 48.58Q17 46.5 18.34 44.96Q19.68 43.42 22.52 42.55Q25.37 41.68 29.88 41.68Q30.78 41.68 31.71 41.68Q32.65 41.68 33.55 41.68H45.43V45.6Q43.41 45.69 41.34 45.4Q39.27 45.1 37.53 44.6L37.19 44.14Q38.59 44.57 39.85 45.26Q41.11 45.94 41.89 46.9Q42.66 47.87 42.66 49.21Q42.66 51.14 41.34 52.49Q40.02 53.84 37.21 54.54Q34.39 55.24 29.88 55.24ZM36.51 64.08V63.24Q36.51 62.3 35.68 62.13Q34.86 61.96 33.08 61.96H24.4Q22.2 61.96 20.84 61.65Q19.49 61.34 18.79 60.81Q18.09 60.28 17.86 59.64Q17.62 59.01 17.62 58.38Q17.62 57.05 18.62 56.28Q19.61 55.52 21.67 55.21Q23.72 54.9 26.89 54.9L29.88 55.24Q27.27 55.24 26.24 55.51Q25.21 55.77 25.21 56.55Q25.21 56.98 25.62 57.19Q26.02 57.39 26.71 57.39H35.88Q38.96 57.39 40.74 57.84Q42.51 58.29 43.24 59.36Q43.97 60.44 43.97 62.3V64.08ZM29.88 51.17Q31.93 51.17 33.19 50.84Q34.45 50.51 35.01 49.95Q35.57 49.39 35.57 48.71Q35.57 47.93 35.01 47.37Q34.45 46.81 33.21 46.5Q31.96 46.19 29.88 46.19Q27.83 46.19 26.55 46.5Q25.27 46.81 24.68 47.37Q24.09 47.93 24.09 48.71Q24.09 49.39 24.67 49.95Q25.24 50.51 26.52 50.84Q27.79 51.17 29.88 51.17ZM67.3 57.39V51.73Q67.3 50.33 66.74 49.36Q66.18 48.4 64.77 47.92Q63.35 47.43 60.77 47.43Q59.31 47.43 57.92 47.7Q56.54 47.96 55.43 48.34Q54.33 48.71 53.68 49.08L53.61 47.59Q53.74 47.12 54.47 46.17Q55.2 45.22 56.6 44.18Q58 43.14 60.13 42.41Q62.26 41.68 65.19 41.68Q67.02 41.68 68.73 42.02Q70.44 42.36 71.8 43.16Q73.15 43.95 73.96 45.29Q74.77 46.62 74.77 48.62V57.39ZM46.52 57.39V35.92H53.99V57.39Z"/><circle class="point" cx="79.65" cy="54.03" r="3.35"/></svg>
+      Guillaume Harel
     </a>
-    <a class="top-link mono" href="https://github.com/gharel">GitHub ↗</a>
-  </header>
+    <div class="ui-appbar__actions">
+      <a class="ui-btn ui-btn--ghost ui-btn--sm" href="https://github.com/gharel">
+        <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <button id="bouton-theme" class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Thème&nbsp;: celui du système. Changer de thème" title="Thème&nbsp;: celui du système. Changer de thème"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-systeme"/></svg></button>
+    </div>
+  </div>
+</header>
 
-  <main>
-    <section class="hero">
-      <h1 class="title reveal" style="--i:1">Projets<br>perso<span class="dot" aria-hidden="true"></span><sup>(06)</sup></h1>
-      <div class="lead reveal" style="--i:2">
-        <span class="mono">2026</span>
-        <p>Petits outils web pour le quotidien&nbsp;: tenir le foyer, cuisiner la semaine d’avance, progresser en anglais, entretenir sa piscine, estimer son alcoolémie et faire de vraies pauses devant l’écran. Gratuits, sans compte, ils tournent dans le navigateur.</p>
-      </div>
-    </section>
+<main>
+  <section class="wrap heros" aria-labelledby="titre">
+    <h1 id="titre" class="entree">Projets perso<span class="point" aria-hidden="true"></span></h1>
+    <p class="chapeau entree" style="--i: 1">Six petits outils web pour le quotidien : tenir le foyer, cuisiner la semaine d’avance, progresser en anglais, entretenir sa piscine, estimer son alcoolémie et faire de vraies pauses devant l’écran.</p>
+    <ul class="chiffres entree" style="--i: 2" aria-label="En bref">
+      <li><strong>6</strong><span>applis</span></li>
+      <li><strong>0&nbsp;€</strong><span>gratuites</span></li>
+      <li><strong>0</strong><span>compte à créer</span></li>
+      <li><strong>1</strong><span>navigateur suffit</span></li>
+    </ul>
+  </section>
 
-    <ol class="index">
-      <li class="reveal" style="--i:3">
-        <a class="row" href="https://gharel.github.io/hometastic/">
-          <span class="num mono">01</span>
-          <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true">
-            <rect width="64" height="64" rx="14" fill="var(--home)"/>
-            <path d="M12 33L30 18L48 33V48a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3Z" fill="#F2F0EA"/>
-            <path d="M25 51V41a5 5 0 0 1 10 0V51Z" fill="var(--home)"/>
-            <path class="star" d="M48 8L50.2 13.8L56 16L50.2 18.2L48 24L45.8 18.2L40 16L45.8 13.8Z" fill="#F2F0EA"/>
-            <path d="M55 25L56 27.6L58.6 28.6L56 29.6L55 32.2L54 29.6L51.4 28.6L54 27.6Z" fill="#F2F0EA"/>
-          </svg>
-          <span class="body">
-            <span class="name">Home&shy;tastic</span>
-            <span class="desc">L’application du foyer&nbsp;: les courses en un geste, les choses à faire sans rien oublier, et la maison, les voitures et les papiers suivis au même endroit.</span>
-          </span>
-          <span class="tags mono"><span class="tag">Foyer</span><span class="tag">Installable</span></span>
-          <svg class="arrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 29L29 11M14 11H29V26" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+  <section class="wrap" aria-label="Les applis">
+    <ul class="grille">
+      <li class="carte carte--large" style="--c-clair: #22416a; --c-sombre: oklch(0.8 0.092 262)">
+        <a href="https://gharel.github.io/hometastic/">
+          <div class="infos">
+            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="var(--c)"/>
+            <path d="M12 33L30 18L48 33V48a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3Z" fill="var(--sur-c)"/>
+            <path d="M25 51V41a5 5 0 0 1 10 0V51Z" fill="var(--c)"/>
+            <path class="star" d="M48 8L50.2 13.8L56 16L50.2 18.2L48 24L45.8 18.2L40 16L45.8 13.8Z" fill="var(--sur-c)"/>
+            <path d="M55 25L56 27.6L58.6 28.6L56 29.6L55 32.2L54 29.6L51.4 28.6L54 27.6Z" fill="var(--sur-c)"/>
+          </svg><h2>Hometastic</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <p>L’application du foyer : les courses en un geste, les choses à faire sans rien oublier, la maison, les voitures et les papiers au même endroit, partagés entre téléphones.</p>
+            <div class="badges"><span class="ui-badge ui-badge--outline">Foyer</span><span class="ui-badge ui-badge--outline">Installable</span><span class="ui-badge ui-badge--outline">Synchronisée</span></div>
+          </div>
+          <div class="scene"><div class="telephone"><div class="telephone-ecran"><img class="clair" src="apercus/hometastic-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/hometastic-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
         </a>
-      </li>
-      <li class="reveal" style="--i:4">
-        <a class="row" href="https://gharel.github.io/cooking/">
-          <span class="num mono">02</span>
-          <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true">
-            <rect width="64" height="64" rx="14" fill="var(--fournee)"/>
+      </li><li class="carte carte--etroit" style="--c-clair: oklch(0.5 0.131 45); --c-sombre: oklch(0.8 0.112 45)">
+        <a href="https://gharel.github.io/cooking/">
+          <div class="infos">
+            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="var(--c)"/>
             <g class="lid">
-              <path d="M14 27L48 19" stroke="#F2F0EA" stroke-width="4" stroke-linecap="round"/>
-              <rect x="28.5" y="17.5" width="7" height="4.5" rx="1.5" transform="rotate(-13.2 32 19.75)" fill="#F2F0EA"/>
+              <path d="M14 27L48 19" stroke="var(--sur-c)" stroke-width="4" stroke-linecap="round"/>
+              <rect x="28.5" y="17.5" width="7" height="4.5" rx="1.5" transform="rotate(-13.2 32 19.75)" fill="var(--sur-c)"/>
             </g>
-            <path d="M11 33H53" stroke="#F2F0EA" stroke-width="4" stroke-linecap="round"/>
-            <path d="M15 36H49V45a6 6 0 0 1-6 6H21a6 6 0 0 1-6-6Z" fill="#F2F0EA"/>
-          </svg>
-          <span class="body">
-            <span class="name">Fournée</span>
-            <span class="desc">Batch cooking&nbsp;: choisir les plats de la semaine, faire les courses, cuisiner tout d’un coup grâce à un déroulé calculé, puis suivre le frigo.</span>
-          </span>
-          <span class="tags mono"><span class="tag">Cuisine</span><span class="tag">Hors ligne</span></span>
-          <svg class="arrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 29L29 11M14 11H29V26" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+            <path d="M11 33H53" stroke="var(--sur-c)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M15 36H49V45a6 6 0 0 1-6 6H21a6 6 0 0 1-6-6Z" fill="var(--sur-c)"/>
+          </svg><h2>Fournée</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <p>Batch cooking : les plats de la semaine, les courses, puis toute la cuisine d’un coup grâce à un déroulé calculé.</p>
+            <div class="badges"><span class="ui-badge ui-badge--outline">Cuisine</span><span class="ui-badge ui-badge--outline">Hors ligne</span></div>
+          </div>
+          <div class="scene"><div class="telephone"><div class="telephone-ecran"><img class="clair" src="apercus/cooking-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/cooking-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
         </a>
-      </li>
-      <li class="reveal" style="--i:5">
-        <a class="row" href="https://gharel.github.io/teatime/">
-          <span class="num mono">03</span>
-          <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true">
-            <rect width="64" height="64" rx="14" fill="var(--tea)"/>
-            <path class="steam" d="M27 14v8" stroke="#F2F0EA" stroke-width="4" stroke-linecap="round"/>
-            <path class="steam" d="M37 12v10" stroke="#F2F0EA" stroke-width="4" stroke-linecap="round"/>
-            <path d="M17 30H47A15 15 0 0 1 17 30Z" fill="#F2F0EA"/>
-            <circle cx="50.5" cy="35" r="5" fill="none" stroke="#F2F0EA" stroke-width="4"/>
-            <path d="M14 52H50" stroke="#F2F0EA" stroke-width="4" stroke-linecap="round"/>
-          </svg>
-          <span class="body">
-            <span class="name">Tea Time</span>
-            <span class="desc">Apprendre l’anglais quand on est francophone&nbsp;: test de niveau, exercices, mini-jeux et Emma, prof vocale IA entièrement locale.</span>
-          </span>
-          <span class="tags mono"><span class="tag">Anglais</span><span class="tag">IA locale</span></span>
-          <svg class="arrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 29L29 11M14 11H29V26" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+      </li><li class="carte carte--etroit" style="--c-clair: oklch(0.5 0.112 155); --c-sombre: oklch(0.8 0.12 155)">
+        <a href="https://gharel.github.io/teatime/">
+          <div class="infos">
+            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="var(--c)"/>
+            <path class="steam" d="M27 14v8" stroke="var(--sur-c)" stroke-width="4" stroke-linecap="round"/>
+            <path class="steam" d="M37 12v10" stroke="var(--sur-c)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M17 30H47A15 15 0 0 1 17 30Z" fill="var(--sur-c)"/>
+            <circle cx="50.5" cy="35" r="5" fill="none" stroke="var(--sur-c)" stroke-width="4"/>
+            <path d="M14 52H50" stroke="var(--sur-c)" stroke-width="4" stroke-linecap="round"/>
+          </svg><h2>Tea Time</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <p>L’anglais pour francophones : test de niveau, exercices, mini-jeux et Emma, prof vocale IA qui tourne sur l’appareil.</p>
+            <div class="badges"><span class="ui-badge ui-badge--outline">Anglais</span><span class="ui-badge ui-badge--outline">IA locale</span></div>
+          </div>
+          <div class="scene"><div class="telephone"><div class="telephone-ecran"><img class="clair" src="apercus/teatime-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/teatime-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
         </a>
-      </li>
-      <li class="reveal" style="--i:6">
-        <a class="row" href="https://gharel.github.io/piscine/">
-          <span class="num mono">04</span>
-          <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true">
+      </li><li class="carte carte--etroit" style="--c-clair: oklch(0.5 0.09 230); --c-sombre: oklch(0.8 0.116 230)">
+        <a href="https://gharel.github.io/piscine/">
+          <div class="infos">
+            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true">
             <defs><clipPath id="c-pool"><rect width="64" height="64" rx="14"/></clipPath></defs>
-            <rect width="64" height="64" rx="14" fill="var(--pool)"/>
-            <g clip-path="url(#c-pool)" fill="none" stroke="#F2F0EA" stroke-width="4" stroke-linecap="round">
+            <rect width="64" height="64" rx="14" fill="var(--c)"/>
+            <g clip-path="url(#c-pool)" fill="none" stroke="var(--sur-c)" stroke-width="4" stroke-linecap="round">
               <g><path class="wave" d="M-20 24q5-6 10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0"/></g>
               <g><path class="wave" d="M-20 34q5-6 10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0"/></g>
               <g><path class="wave" d="M-20 44q5-6 10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0"/></g>
             </g>
-          </svg>
-          <span class="body">
-            <span class="name">Piscine</span>
-            <span class="desc">Calculer les doses d’une piscine au sel&nbsp;: pH, TAC, chlore, sel, stabilisant et anti-phosphates.</span>
-          </span>
-          <span class="tags mono"><span class="tag">Calculateur</span><span class="tag">Hors ligne</span></span>
-          <svg class="arrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 29L29 11M14 11H29V26" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+          </svg><h2>Piscine</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <p>Les doses d’une piscine au sel : pH, TAC, chlore, sel, stabilisant et anti-phosphates, dans les unités de votre trousse.</p>
+            <div class="badges"><span class="ui-badge ui-badge--outline">Calculateur</span><span class="ui-badge ui-badge--outline">Hors ligne</span></div>
+          </div>
+          <div class="scene"><div class="telephone"><div class="telephone-ecran"><img class="clair" src="apercus/piscine-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/piscine-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
         </a>
-      </li>
-      <li class="reveal" style="--i:7">
-        <a class="row" href="https://gharel.github.io/bacchus/">
-          <span class="num mono">05</span>
-          <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true">
+      </li><li class="carte carte--etroit" style="--c-clair: oklch(0.5 0.14 5); --c-sombre: oklch(0.8 0.11 5)">
+        <a href="https://gharel.github.io/bacchus/">
+          <div class="infos">
+            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true">
             <defs><clipPath id="c-glass"><path d="M15 13H49L32 34Z"/></clipPath></defs>
-            <rect width="64" height="64" rx="14" fill="var(--wine)"/>
+            <rect width="64" height="64" rx="14" fill="var(--c)"/>
             <g class="glass">
-              <path d="M15 13H49L32 34Z" fill="#F2F0EA"/>
-              <path d="M32 34V49M22 51H42" stroke="#F2F0EA" stroke-width="4" stroke-linecap="round"/>
-              <path d="M32.4 24.3L46.4 6.4" stroke="#F2F0EA" stroke-width="1.4" stroke-linecap="round"/>
-              <path d="M32.4 24.3L46.4 6.4" stroke="var(--wine)" stroke-width="1.4" clip-path="url(#c-glass)"/>
-              <ellipse cx="32.4" cy="24.3" rx="4.3" ry="2.8" transform="rotate(-52 32.4 24.3)" fill="var(--wine)"/>
+              <path d="M15 13H49L32 34Z" fill="var(--sur-c)"/>
+              <path d="M32 34V49M22 51H42" stroke="var(--sur-c)" stroke-width="4" stroke-linecap="round"/>
+              <path d="M32.4 24.3L46.4 6.4" stroke="var(--sur-c)" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M32.4 24.3L46.4 6.4" stroke="var(--c)" stroke-width="1.4" clip-path="url(#c-glass)"/>
+              <ellipse cx="32.4" cy="24.3" rx="4.3" ry="2.8" transform="rotate(-52 32.4 24.3)" fill="var(--c)"/>
             </g>
-          </svg>
-          <span class="body">
-            <span class="name">Bacchus</span>
-            <span class="desc">Estimer son taux d’alcoolémie à partir de ses consommations, avec la formule de Widmark.</span>
-          </span>
-          <span class="tags mono"><span class="tag">Calculateur</span><span class="tag">Santé</span></span>
-          <svg class="arrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 29L29 11M14 11H29V26" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+          </svg><h2>Bacchus</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <p>Estimer son taux d’alcoolémie à partir de ses consommations, avec la formule de Widmark.</p>
+            <div class="badges"><span class="ui-badge ui-badge--outline">Calculateur</span><span class="ui-badge ui-badge--outline">Santé</span></div>
+          </div>
+          <div class="scene"><div class="telephone"><div class="telephone-ecran"><img class="clair" src="apercus/bacchus-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/bacchus-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
         </a>
-      </li>
-      <li class="reveal" style="--i:8">
-        <a class="row" href="https://gharel.github.io/horizon/">
-          <span class="num mono">06</span>
-          <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true">
+      </li><li class="carte carte--ecran" style="--c-clair: oklch(0.5 0.077 200); --c-sombre: oklch(0.8 0.12 200)">
+        <a href="https://gharel.github.io/horizon/">
+          <div class="infos">
+            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true">
             <defs><clipPath id="c-sun"><rect width="64" height="38"/></clipPath></defs>
-            <rect width="64" height="64" rx="14" fill="var(--horizon)"/>
-            <g clip-path="url(#c-sun)"><circle class="soleil" cx="32" cy="38" r="13" fill="#F2F0EA"/></g>
-            <path d="M10 39H54" stroke="#F2F0EA" stroke-width="4" stroke-linecap="round"/>
-            <path d="M19 48H45" stroke="#F2F0EA" stroke-width="4" stroke-linecap="round"/>
-          </svg>
-          <span class="body">
-            <span class="name">Horizon</span>
-            <span class="desc">Des pauses devant l’écran&nbsp;: regarder au loin, se lever, couper vraiment, avec du yoga de bureau illustré et de la respiration guidée.</span>
-          </span>
-          <span class="tags mono"><span class="tag">Bien-être</span><span class="tag">Installable</span></span>
-          <svg class="arrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 29L29 11M14 11H29V26" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+            <rect width="64" height="64" rx="14" fill="var(--c)"/>
+            <g clip-path="url(#c-sun)"><circle class="soleil" cx="32" cy="38" r="13" fill="var(--sur-c)"/></g>
+            <path d="M10 39H54" stroke="var(--sur-c)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M19 48H45" stroke="var(--sur-c)" stroke-width="4" stroke-linecap="round"/>
+          </svg><h2>Horizon</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <p>Des pauses devant l’écran : regarder au loin, se lever, couper vraiment, avec du yoga de bureau illustré et de la respiration guidée.</p>
+            <div class="badges"><span class="ui-badge ui-badge--outline">Bien-être</span><span class="ui-badge ui-badge--outline">Installable</span><span class="ui-badge ui-badge--outline">Ordinateur</span></div>
+          </div>
+          <div class="scene"><div class="fenetre"><div class="fenetre-barre"><i></i><i></i><i></i><span>gharel.github.io/horizon</span></div><div class="fenetre-ecran"><img class="clair" src="apercus/horizon-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/horizon-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
         </a>
       </li>
-    </ol>
-  </main>
+    </ul>
+  </section>
+</main>
 
-  <footer class="foot mono">
-    <span>© 2026 Guillaume Harel</span>
-    <a href="https://github.com/gharel">github.com/gharel ↗</a>
-  </footer>
-</div>
+<footer class="wrap pied">
+  <span>Guillaume Harel</span>
+  <a href="https://github.com/gharel">Code source sur GitHub</a>
+</footer>
+<script src="theme.js"></script>
 </body>
 </html>

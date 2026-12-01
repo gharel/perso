@@ -140,7 +140,8 @@ Règles d’usage : un seul bouton principal par zone ; les autres en contour ou
 
 ## 7. Coque et navigation
 
-- **Barre du haut** de 56 px : icône d’appli 28 px (carré arrondi de la couleur de marque, glyphe Lucide blanc) et nom en 16 px 600 à gauche ; à droite « Installer » (contour, petit) puis le bouton de thème (fantôme, icône).
+- **Barre du haut** de 56 px : icône d’appli 28 px et nom en 16 px 600 à gauche ; à droite « Installer » (contour, petit) puis le bouton de thème (fantôme, icône).
+- **Icône d’appli, d’une seule couleur** : un carré arrondi (rayon 14 sur 64) de la couleur de marque et un dessin plein **blanc**, sans deuxième teinte (une découpe se fait dans la couleur de la tuile). Source unique : `socle/icones/<appli>.svg`, reprise telle quelle pour le favicon, les icônes installables et la page perso ; dans l’interface, le dessin prend `--primary-foreground` pour rester lisible en sombre.
 - **Plusieurs écrans** : barre latérale de 240 px à partir de 900 px (éléments de 36 px, actif sur `--sidebar-accent`), onglets en bas sur téléphone (5 au plus, icône de l’actif dans la couleur de marque, zones sûres `env(safe-area-inset-*)`). Un écran de plus va dans l’en-tête en icône (Réglages).
 - **Un seul écran** : colonne centrée (720 px pour un formulaire, 1100 px pour un tableau de bord).
 - **Pied** : une ligne atténuée, « Vos données restent sur cet appareil. » quand c’est vrai.

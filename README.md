@@ -15,9 +15,12 @@ Page d'index de mes projets perso : petits outils web gratuits et sans compte.
 
 ## Fichiers
 
-- `index.html` : la page, HTML et CSS sans dépendance ni build (polices Google Fonts : Syne, comme le logo, et JetBrains Mono).
-- `logo.svg` : le logo « gh. » (Syne 800 vectorisé, point vert acide), aussi utilisé comme favicon.
-- `apple-touch-icon.png` : icône 180 px pour l'écran d'accueil iOS.
+- `index.html` : la page (proposition A du 1er décembre 2026) : une grille de cartes, chacune avec l’icône de l’appli, sa description et une capture de son écran (téléphone, ou fenêtre pour Horizon) ; styles dans la page, socle commun des applis par `socle/socle-shadcn.css`.
+- `theme.js` : bouton de thème à trois états (règle commune aux outils de gharel.github.io).
+- `apercus/` : captures des applis en clair et en sombre (WebP, 440 px de large pour un téléphone, 1400 px pour Horizon).
+- `polices/` : Inter (latin), servie par le site.
+- `logo.svg` : le logo « gh. » (point vert acide), aussi utilisé comme favicon ; `apple-touch-icon.png` : icône 180 px pour l’écran d’accueil iOS.
+- `socle/icones/` : les icônes des six applis, d’une seule couleur (tuile de la marque, dessin blanc), reprises dans chaque appli.
 
 ## Socle commun des applis
 
@@ -25,6 +28,6 @@ Page d'index de mes projets perso : petits outils web gratuits et sans compte.
 
 ## Ajouter un projet
 
-Copier un bloc `<li>` de la liste `.index` dans `index.html`, changer le lien, le numéro, le glyphe SVG, le nom, la description et les tags, puis mettre à jour le compteur `(07)` du titre, la phrase d'introduction et `og:description`.
+Copier un bloc `<li class="carte …">` de la grille dans `index.html` : lien, couleurs `--c-clair` et `--c-sombre` (la marque de l’appli, `design.md` § 3.2), icône, nom, description, étiquettes, et deux captures `apercus/<dossier>-light.webp` et `-dark.webp` (390 × 844 à 2x, réduites à 440 px). Mettre à jour le chiffre « applis », la description et `og:description`. Ajouter l’icône dans `socle/icones/`.
 
-Chaque push sur `main` met la page à jour sur GitHub Pages, par le workflow `.github/workflows/publier.yml`. Il ne publie que `index.html`, `logo.svg` et `apple-touch-icon.png` (pas ce README) : un nouveau fichier du site s'ajoute à sa liste.
+Chaque push sur `main` met la page à jour sur GitHub Pages, par le workflow `.github/workflows/publier.yml`. Il ne publie que les fichiers de sa liste blanche (`index.html`, `theme.js`, `logo.svg`, `apple-touch-icon.png`, `socle/socle-shadcn.css`, `polices/`, `apercus/`) : un nouveau fichier du site s’ajoute à sa liste.
