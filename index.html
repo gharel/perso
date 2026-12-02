@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projets perso · Guillaume Harel</title>
-<meta name="description" content="Six petits outils web gratuits et sans compte : Hometastic, Fournée, Tea Time, Piscine, Bacchus, Horizon.">
+<meta name="description" content="Six petits outils web gratuits et sans compte : Hometastic, Fournée, Horizon, Tea Time, Piscine, Bacchus.">
 <meta name="color-scheme" content="light dark">
 <!-- La page a son propre thème sombre : on bloque les « modes nuit » forcés (Dark Reader, mode nuit de Brave iOS). -->
 <meta name="darkreader-lock">
@@ -13,7 +13,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="Projets perso · Guillaume Harel">
-<meta property="og:description" content="Six petits outils web gratuits et sans compte : Hometastic, Fournée, Tea Time, Piscine, Bacchus, Horizon.">
+<meta property="og:description" content="Six petits outils web gratuits et sans compte : Hometastic, Fournée, Horizon, Tea Time, Piscine, Bacchus.">
 <meta property="og:type" content="website">
 <script>
   // Thème commun aux outils de gharel.github.io : choix explicite posé avant l'affichage
@@ -73,7 +73,7 @@ h1 .point { display: inline-block; width: 0.16em; height: 0.16em; margin-left: 0
   .chiffres li:nth-child(n + 3) { border-top: 1px solid var(--border); }
 }
 
-/* Grille bento : Hometastic large, quatre étroites, Horizon en écran d'ordinateur */
+/* Grille bento : Hometastic large et Fournée, Horizon en écran d'ordinateur sur toute la largeur, puis trois étroites */
 .grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 /* Icône d'une seule couleur : tuile de la marque, dessin blanc (presque noir en sombre, sur la tuile claire) */
 .carte { --c: var(--c-clair); --sur-c: #fff; min-width: 0; }
@@ -124,6 +124,14 @@ h1 .point { display: inline-block; width: 0.16em; height: 0.16em; margin-left: 0
 @media (max-width: 960px) {
   .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .carte--large, .carte--ecran { grid-column: 1 / -1; }
+}
+/* Deux colonnes : une carte étroite qui resterait seule sur sa ligne (Fournée avant Horizon, la dernière) prend toute la largeur */
+@media (min-width: 641px) and (max-width: 960px) {
+  .carte--etroit:has(+ .carte--ecran), .carte--etroit:last-child { grid-column: 1 / -1; }
+  :is(.carte--etroit:has(+ .carte--ecran), .carte--etroit:last-child) > a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  :is(.carte--etroit:has(+ .carte--ecran), .carte--etroit:last-child) .infos { padding: 28px; justify-content: center; }
+  :is(.carte--etroit:has(+ .carte--ecran), .carte--etroit:last-child) .badges { margin-top: 4px; }
+  :is(.carte--etroit:has(+ .carte--ecran), .carte--etroit:last-child) .scene { order: 0; height: 100%; min-height: 300px; border-bottom: 0; border-left: 1px solid var(--border); }
 }
 @media (max-width: 640px) {
   .grille { grid-template-columns: 1fr; }
@@ -194,7 +202,7 @@ a:hover .soleil { animation: soleil 2.4s var(--ease) infinite; }
 <main>
   <section class="wrap heros" aria-labelledby="titre">
     <h1 id="titre" class="entree">Projets perso<span class="point" aria-hidden="true"></span></h1>
-    <p class="chapeau entree" style="--i: 1">Six petits outils web pour le quotidien : tenir le foyer, cuisiner la semaine d’avance, progresser en anglais, entretenir sa piscine, estimer son alcoolémie et faire de vraies pauses devant l’écran.</p>
+    <p class="chapeau entree" style="--i: 1">Six petits outils web pour le quotidien : tenir le foyer, cuisiner la semaine d’avance, faire de vraies pauses devant l’écran, progresser en anglais, entretenir sa piscine et estimer son alcoolémie.</p>
     <ul class="chiffres entree" style="--i: 2" aria-label="En bref">
       <li><strong>6</strong><span>applis</span></li>
       <li><strong>0&nbsp;€</strong><span>gratuites</span></li>
@@ -236,6 +244,21 @@ a:hover .soleil { animation: soleil 2.4s var(--ease) infinite; }
             <div class="badges"><span class="ui-badge ui-badge--outline">Cuisine</span><span class="ui-badge ui-badge--outline">Hors ligne</span></div>
           </div>
           <div class="scene"><div class="telephone"><div class="telephone-ecran"><img class="clair" src="apercus/cooking-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/cooking-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
+        </a>
+      </li><li class="carte carte--ecran" style="--c-clair: oklch(0.5 0.077 200); --c-sombre: oklch(0.8 0.12 200)">
+        <a href="https://gharel.github.io/horizon/">
+          <div class="infos">
+            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true">
+            <defs><clipPath id="c-sun"><rect width="64" height="38"/></clipPath></defs>
+            <rect width="64" height="64" rx="14" fill="var(--c)"/>
+            <g clip-path="url(#c-sun)"><circle class="soleil" cx="32" cy="38" r="13" fill="var(--sur-c)"/></g>
+            <path d="M10 39H54" stroke="var(--sur-c)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M19 48H45" stroke="var(--sur-c)" stroke-width="4" stroke-linecap="round"/>
+          </svg><h2>Horizon</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <p>Des pauses devant l’écran : regarder au loin, se lever, couper vraiment, avec du yoga de bureau illustré et de la respiration guidée.</p>
+            <div class="badges"><span class="ui-badge ui-badge--outline">Bien-être</span><span class="ui-badge ui-badge--outline">Installable</span><span class="ui-badge ui-badge--outline">Ordinateur</span></div>
+          </div>
+          <div class="scene"><div class="fenetre"><div class="fenetre-barre"><i></i><i></i><i></i><span>gharel.github.io/horizon</span></div><div class="fenetre-ecran"><img class="clair" src="apercus/horizon-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/horizon-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
         </a>
       </li><li class="carte carte--etroit" style="--c-clair: oklch(0.5 0.112 155); --c-sombre: oklch(0.8 0.12 155)">
         <a href="https://gharel.github.io/teatime/">
@@ -288,21 +311,6 @@ a:hover .soleil { animation: soleil 2.4s var(--ease) infinite; }
             <div class="badges"><span class="ui-badge ui-badge--outline">Calculateur</span><span class="ui-badge ui-badge--outline">Santé</span></div>
           </div>
           <div class="scene"><div class="telephone"><div class="telephone-ecran"><img class="clair" src="apercus/bacchus-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/bacchus-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
-        </a>
-      </li><li class="carte carte--ecran" style="--c-clair: oklch(0.5 0.077 200); --c-sombre: oklch(0.8 0.12 200)">
-        <a href="https://gharel.github.io/horizon/">
-          <div class="infos">
-            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true">
-            <defs><clipPath id="c-sun"><rect width="64" height="38"/></clipPath></defs>
-            <rect width="64" height="64" rx="14" fill="var(--c)"/>
-            <g clip-path="url(#c-sun)"><circle class="soleil" cx="32" cy="38" r="13" fill="var(--sur-c)"/></g>
-            <path d="M10 39H54" stroke="var(--sur-c)" stroke-width="4" stroke-linecap="round"/>
-            <path d="M19 48H45" stroke="var(--sur-c)" stroke-width="4" stroke-linecap="round"/>
-          </svg><h2>Horizon</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
-            <p>Des pauses devant l’écran : regarder au loin, se lever, couper vraiment, avec du yoga de bureau illustré et de la respiration guidée.</p>
-            <div class="badges"><span class="ui-badge ui-badge--outline">Bien-être</span><span class="ui-badge ui-badge--outline">Installable</span><span class="ui-badge ui-badge--outline">Ordinateur</span></div>
-          </div>
-          <div class="scene"><div class="fenetre"><div class="fenetre-barre"><i></i><i></i><i></i><span>gharel.github.io/horizon</span></div><div class="fenetre-ecran"><img class="clair" src="apercus/horizon-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/horizon-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
         </a>
       </li>
     </ul>
