@@ -12,16 +12,17 @@ Page d'index de mes projets perso : petits outils web gratuits et sans compte.
 | 04 | Tea Time | Apprendre l'anglais avec une prof vocale IA locale | https://gharel.github.io/teatime/ |
 | 05 | Piscine | Calculer les doses d'une piscine au sel | https://gharel.github.io/piscine/ |
 | 06 | Bacchus | Estimer son taux d'alcoolémie (formule de Widmark) | https://gharel.github.io/bacchus/ |
+| 07 | Verdict | Extension Brave : la note IMDb des films et séries d'une page | https://gharel.github.io/verdict/ |
 
 ## Fichiers
 
 - `index.html` : la page (proposition A du 1er décembre 2026) : une grille de cartes, chacune avec l’icône de l’appli, sa description et une capture de son écran (téléphone, ou fenêtre pour Horizon) ; styles dans la page, socle commun des applis par `socle/socle-shadcn.css`.
 - `theme.js` : bouton de thème à trois états (règle commune aux outils de gharel.github.io).
-- `apercus/` : captures des applis en clair et en sombre (WebP, 440 px de large pour un téléphone, 1400 px pour Horizon), refaites le 2 décembre 2026 sur l’écran le plus représentatif de chaque appli, avec des données fictives : Hometastic, Courses remplies ; Fournée, Session avec quatre plats ; Horizon, Aujourd’hui sur ordinateur en heures de travail ; Tea Time, Emma ; Piscine, « À faire, dans l’ordre » ; Bacchus, taux estimé et courbe. Seul le haut de la capture (environ 470 px sur 844) se voit dans la carte : l’essentiel doit y tenir.
-- Grille bento : Hometastic (large) et Fournée, Horizon (écran d’ordinateur) sur toute la largeur, puis Tea Time, Piscine et Bacchus ; en deux colonnes, une carte étroite seule sur sa ligne prend toute la largeur.
+- `apercus/` : captures des applis en clair et en sombre (WebP, 440 px de large pour un téléphone, 1400 px pour Horizon), refaites le 2 décembre 2026 sur l’écran le plus représentatif de chaque appli, avec des données fictives : Hometastic, Courses remplies ; Fournée, Session avec quatre plats ; Horizon, Aujourd’hui sur ordinateur en heures de travail ; Tea Time, Emma ; Piscine, « À faire, dans l’ordre » ; Bacchus, taux estimé et courbe ; Verdict (3 décembre 2026, 1400 px comme Horizon), page de démonstration avec pastilles et popup ouvert. Seul le haut de la capture (environ 470 px sur 844) se voit dans la carte : l’essentiel doit y tenir.
+- Grille bento : Hometastic (large) et Fournée, Horizon (écran d’ordinateur) sur toute la largeur, puis Tea Time, Piscine et Bacchus, puis Verdict (écran d’ordinateur) sur toute la largeur ; en deux colonnes, une carte étroite seule sur sa ligne prend toute la largeur.
 - `polices/` : Inter (latin), servie par le site.
 - `logo.svg` : le logo « gh. » (point vert acide), aussi utilisé comme favicon ; `apple-touch-icon.png` : icône 180 px pour l’écran d’accueil iOS.
-- `socle/icones/` : les icônes des six applis, d’une seule couleur (tuile de la marque, dessin blanc), reprises dans chaque appli.
+- `socle/icones/` : les icônes des applis, d’une seule couleur (tuile de la marque, dessin blanc), reprises dans chaque appli.
 
 ## Socle commun des applis
 

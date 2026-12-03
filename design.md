@@ -68,6 +68,7 @@ Même clarté pour tous (0,5 en clair, 0,8 en sombre), seule la teinte H change 
 | Hometastic | bleu nuit validé | `#22416a` (exception gardée) | `oklch(0.8 0.092 262)` |
 | Bacchus | bordeaux, 5 | `oklch(0.5 0.14 5)` · `#a13958` | `oklch(0.8 0.11 5)` |
 | Clean | olive, 120 | `oklch(0.5 0.118 120)` · `#5b6c02` | `oklch(0.8 0.14 120)` |
+| Verdict | ambre, 75 | `oklch(0.5 0.104 75)` · `#855904` | `oklch(0.8 0.14 75)` |
 
 Un nouveau projet prend une teinte à **25° au moins** des teintes ci-dessus (libres : ambre vers 75, jaune moutarde vers 90, bleu franc vers 250…) et **jamais de violet ni de lavande** (teintes 280 à 330, règle du skill taste). La couleur de marque sert aux boutons principaux, au lien, à l’anneau de focus, à l’icône de l’onglet actif et au fond de l’icône d’appli ; jamais en aplat de fond de page ni en dégradé.
 
