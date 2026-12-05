@@ -85,6 +85,11 @@ h1 .point { display: inline-block; width: 0.16em; height: 0.16em; margin-left: 0
 .carte--ecran { grid-column: 1 / -1; }
 .carte--large > a, .carte--ecran > a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
 
+/* Tri : par thème (bento) ou A → Z (grille régulière, toutes les cartes en format étroit) */
+.tri { display: flex; gap: 8px; margin: 0 0 16px; }
+.tri .ui-btn[aria-pressed='true'] { background: var(--foreground); color: var(--background); border-color: var(--foreground); }
+.grille--az .fenetre { left: 20px; top: 32px; width: 560px; }
+
 .infos { display: flex; flex-direction: column; gap: 12px; padding: 20px 20px 22px; }
 .carte--large .infos, .carte--ecran .infos { padding: 28px; justify-content: center; }
 .infos-tete { display: flex; align-items: center; gap: 12px; }
@@ -212,6 +217,10 @@ a:hover .soleil { animation: soleil 2.4s var(--ease) infinite; }
   </section>
 
   <section class="wrap" aria-label="Les applis">
+    <div class="tri" role="group" aria-label="Ordre des applis">
+      <button type="button" class="ui-btn ui-btn--outline ui-btn--sm" data-tri="theme" aria-pressed="true">Par thème</button>
+      <button type="button" class="ui-btn ui-btn--outline ui-btn--sm" data-tri="az" aria-pressed="false">A → Z</button>
+    </div>
     <ul class="grille">
       <li class="carte carte--ecran" style="--c-clair: oklch(0.5 0.077 200); --c-sombre: oklch(0.8 0.12 200)">
         <a href="https://gharel.github.io/horizon/">
@@ -228,49 +237,35 @@ a:hover .soleil { animation: soleil 2.4s var(--ease) infinite; }
           </div>
           <div class="scene"><div class="fenetre"><div class="fenetre-barre"><i></i><i></i><i></i><span>gharel.github.io/horizon</span></div><div class="fenetre-ecran"><img class="clair" src="apercus/horizon-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/horizon-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
         </a>
-      </li><li class="carte carte--large" style="--c-clair: #22416a; --c-sombre: oklch(0.8 0.092 262)">
-        <a href="https://gharel.github.io/hometastic/">
+      </li><li class="carte carte--large" style="--c-clair: oklch(0.5 0.14 250); --c-sombre: oklch(0.8 0.104 250)">
+        <a href="https://gharel.github.io/fonte/">
           <div class="infos">
-            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true">
-            <rect width="64" height="64" rx="14" fill="var(--c)"/>
-            <path d="M12 33L30 18L48 33V48a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3Z" fill="var(--sur-c)"/>
-            <path d="M25 51V41a5 5 0 0 1 10 0V51Z" fill="var(--c)"/>
-            <path class="star" d="M48 8L50.2 13.8L56 16L50.2 18.2L48 24L45.8 18.2L40 16L45.8 13.8Z" fill="var(--sur-c)"/>
-            <path d="M55 25L56 27.6L58.6 28.6L56 29.6L55 32.2L54 29.6L51.4 28.6L54 27.6Z" fill="var(--sur-c)"/>
-          </svg><h2>Hometastic</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
-            <p>L’application du foyer&nbsp;: les courses en un geste, les choses à faire sans rien oublier, la maison, les voitures et les papiers au même endroit, partagés entre téléphones.</p>
-            <div class="badges"><span class="ui-badge ui-badge--outline">Foyer</span><span class="ui-badge ui-badge--outline">Installable</span><span class="ui-badge ui-badge--outline">Sans réseau</span><span class="ui-badge ui-badge--outline">Synchronisée</span></div>
+            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--c)"/><g transform="translate(32 32) rotate(-35) scale(0.9) translate(-32 -32)" fill="var(--sur-c)"><rect x="18" y="29.5" width="28" height="5" rx="2.5"/><rect x="12" y="17" width="8" height="30" rx="3"/><rect x="44" y="17" width="8" height="30" rx="3"/><rect x="6.5" y="23" width="6.5" height="18" rx="2.5"/><rect x="51" y="23" width="6.5" height="18" rx="2.5"/></g></svg><h2>Fonte</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <p>La musculation à la maison&nbsp;: séances guidées avec échauffement et repos minuté, 229&nbsp;exercices notés en tier list, un programme sur mesure selon votre expérience et votre temps, des statistiques et des précautions par problème de santé.</p>
+            <div class="badges"><span class="ui-badge ui-badge--outline">Musculation</span><span class="ui-badge ui-badge--outline">Installable</span><span class="ui-badge ui-badge--outline">Sans réseau</span></div>
           </div>
-          <div class="scene"><div class="telephone"><div class="telephone-ecran"><img class="clair" src="apercus/hometastic-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/hometastic-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
+          <div class="scene"><div class="telephone"><div class="telephone-ecran"><img class="clair" src="apercus/fonte-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/fonte-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
         </a>
-      </li><li class="carte carte--etroit" style="--c-clair: oklch(0.5 0.131 45); --c-sombre: oklch(0.8 0.112 45)">
-        <a href="https://gharel.github.io/cooking/">
+      </li><li class="carte carte--etroit" style="--c-clair: oklch(0.5 0.139 340); --c-sombre: oklch(0.8 0.139 340)">
+        <a href="https://gharel.github.io/acro/">
           <div class="infos">
             <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true">
             <rect width="64" height="64" rx="14" fill="var(--c)"/>
-            <g class="lid">
-              <path d="M14 27L48 19" stroke="var(--sur-c)" stroke-width="4" stroke-linecap="round"/>
-              <rect x="28.5" y="17.5" width="7" height="4.5" rx="1.5" transform="rotate(-13.2 32 19.75)" fill="var(--sur-c)"/>
-            </g>
-            <path d="M11 33H53" stroke="var(--sur-c)" stroke-width="4" stroke-linecap="round"/>
-            <path d="M15 36H49V45a6 6 0 0 1-6 6H21a6 6 0 0 1-6-6Z" fill="var(--sur-c)"/>
-          </svg><h2>Fournée</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
-            <p>Batch cooking&nbsp;: les plats de la semaine, les courses, puis toute la cuisine d’un coup grâce à un déroulé calculé.</p>
-            <div class="badges"><span class="ui-badge ui-badge--outline">Cuisine</span><span class="ui-badge ui-badge--outline">Installable</span><span class="ui-badge ui-badge--outline">Sans réseau</span></div>
+            <g transform="translate(32 34) scale(0.9) translate(-32.5 -34)" fill="none" stroke="var(--sur-c)" stroke-width="5" stroke-linecap="round"><circle cx="13.5" cy="36" r="5.5"/><path d="M19 30.5V41.5"/><path d="M33.9 32.1A5.5 5.5 0 1 0 33.9 39.9"/><path d="M40 41.5V30.5M40 36A5.5 5.5 0 0 1 45.5 30.5"/><circle cx="51.5" cy="24.5" r="5.5"/></g>
+          </svg><h2>Acro</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <p>L’acroyoga en français et en anglais&nbsp;: plus de 2&nbsp;000 figures, transitions et washing machines sourcées, des enchaînements guidés par les transitions connues, un lecteur de séance à voix haute et sa progression par rôle.</p>
+            <div class="badges"><span class="ui-badge ui-badge--outline">Acroyoga</span><span class="ui-badge ui-badge--outline">Installable</span><span class="ui-badge ui-badge--outline">Sans réseau</span><span class="ui-badge ui-badge--outline">Français et anglais</span></div>
           </div>
-          <div class="scene"><div class="telephone"><div class="telephone-ecran"><img class="clair" src="apercus/cooking-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/cooking-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
+          <div class="scene"><div class="telephone"><div class="telephone-ecran"><img class="clair" src="apercus/acro-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/acro-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
         </a>
-      </li><li class="carte carte--ecran" style="--c-clair: oklch(0.5 0.104 75); --c-sombre: oklch(0.8 0.14 75)">
-        <a href="https://gharel.github.io/verdict/">
+      </li><li class="carte carte--ecran" style="--c-clair: oklch(0.5 0.06 55); --c-sombre: oklch(0.8 0.06 55)">
+        <a href="https://gharel.github.io/motifs/">
           <div class="infos">
-            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true">
-            <rect width="64" height="64" rx="14" fill="var(--c)"/>
-            <g fill="var(--sur-c)"><g transform="translate(5.93 0.43) scale(0.85) rotate(-45 32 32)"><rect x="20" y="13" width="24" height="13" rx="3.5"/><rect x="29" y="25" width="6" height="22" rx="3"/></g><rect x="18" y="49" width="28" height="6" rx="3"/></g>
-          </svg><h2>Verdict</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
-            <p>La note IMDb des films et des séries d’une page, dans une liste ou en pastille colorée à côté de chaque titre.</p>
-            <div class="badges"><span class="ui-badge ui-badge--outline">Films et séries</span><span class="ui-badge ui-badge--outline">Extension Brave</span><span class="ui-badge ui-badge--outline">Ordinateur</span></div>
+            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--c)"/><path d="M13 30L21 13L29 30Z" fill="var(--sur-c)"/><circle cx="43" cy="21.5" r="8.5" fill="var(--sur-c)"/><circle cx="43" cy="21.5" r="4.4" fill="var(--c)"/><circle cx="43" cy="21.5" r="1.7" fill="var(--sur-c)"/><path d="M13 40L17 35.5L21 40L25 35.5L29 40M13 48.5L17 44L21 48.5L25 44L29 48.5" fill="none" stroke="var(--sur-c)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M43 33.5L51.5 42L43 50.5L34.5 42Z" fill="var(--sur-c)"/><path d="M43 38L47 42L43 46L39 42Z" fill="var(--c)"/></svg><h2>Motifs</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <p>Des motifs des Marquises, de Polynésie, de Nouvelle-Calédonie et du Vanuatu relevés dans les ouvrages anciens, chacun avec sa source, pour composer une frise, l’enrouler sur la pièce et imprimer le gabarit à l’échelle.</p>
+            <div class="badges"><span class="ui-badge ui-badge--outline">Sculpture sur bois</span><span class="ui-badge ui-badge--outline">Installable</span><span class="ui-badge ui-badge--outline">Sans réseau</span><span class="ui-badge ui-badge--outline">Gabarits PDF</span></div>
           </div>
-          <div class="scene"><div class="fenetre"><div class="fenetre-barre"><i></i><i></i><i></i><span>cine-club.exemple</span></div><div class="fenetre-ecran"><img class="clair" src="apercus/verdict-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/verdict-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
+          <div class="scene"><div class="fenetre"><div class="fenetre-barre"><i></i><i></i><i></i><span>gharel.github.io/motifs</span></div><div class="fenetre-ecran"><img class="clair" src="apercus/motifs-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/motifs-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
         </a>
       </li><li class="carte carte--etroit" style="--c-clair: oklch(0.5 0.112 155); --c-sombre: oklch(0.8 0.12 155)">
         <a href="https://gharel.github.io/teatime/">
@@ -324,35 +319,49 @@ a:hover .soleil { animation: soleil 2.4s var(--ease) infinite; }
           </div>
           <div class="scene"><div class="telephone"><div class="telephone-ecran"><img class="clair" src="apercus/bacchus-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/bacchus-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
         </a>
-      </li><li class="carte carte--ecran" style="--c-clair: oklch(0.5 0.06 55); --c-sombre: oklch(0.8 0.06 55)">
-        <a href="https://gharel.github.io/motifs/">
-          <div class="infos">
-            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--c)"/><path d="M13 30L21 13L29 30Z" fill="var(--sur-c)"/><circle cx="43" cy="21.5" r="8.5" fill="var(--sur-c)"/><circle cx="43" cy="21.5" r="4.4" fill="var(--c)"/><circle cx="43" cy="21.5" r="1.7" fill="var(--sur-c)"/><path d="M13 40L17 35.5L21 40L25 35.5L29 40M13 48.5L17 44L21 48.5L25 44L29 48.5" fill="none" stroke="var(--sur-c)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M43 33.5L51.5 42L43 50.5L34.5 42Z" fill="var(--sur-c)"/><path d="M43 38L47 42L43 46L39 42Z" fill="var(--c)"/></svg><h2>Motifs</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
-            <p>Des motifs des Marquises, de Polynésie, de Nouvelle-Calédonie et du Vanuatu relevés dans les ouvrages anciens, chacun avec sa source, pour composer une frise, l’enrouler sur la pièce et imprimer le gabarit à l’échelle.</p>
-            <div class="badges"><span class="ui-badge ui-badge--outline">Sculpture sur bois</span><span class="ui-badge ui-badge--outline">Installable</span><span class="ui-badge ui-badge--outline">Sans réseau</span><span class="ui-badge ui-badge--outline">Gabarits PDF</span></div>
-          </div>
-          <div class="scene"><div class="fenetre"><div class="fenetre-barre"><i></i><i></i><i></i><span>gharel.github.io/motifs</span></div><div class="fenetre-ecran"><img class="clair" src="apercus/motifs-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/motifs-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
-        </a>
-      </li><li class="carte carte--etroit" style="--c-clair: oklch(0.5 0.139 340); --c-sombre: oklch(0.8 0.139 340)">
-        <a href="https://gharel.github.io/acro/">
+      </li><li class="carte carte--ecran" style="--c-clair: oklch(0.5 0.104 75); --c-sombre: oklch(0.8 0.14 75)">
+        <a href="https://gharel.github.io/verdict/">
           <div class="infos">
             <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true">
             <rect width="64" height="64" rx="14" fill="var(--c)"/>
-            <g transform="translate(32 34) scale(0.9) translate(-32.5 -34)" fill="none" stroke="var(--sur-c)" stroke-width="5" stroke-linecap="round"><circle cx="13.5" cy="36" r="5.5"/><path d="M19 30.5V41.5"/><path d="M33.9 32.1A5.5 5.5 0 1 0 33.9 39.9"/><path d="M40 41.5V30.5M40 36A5.5 5.5 0 0 1 45.5 30.5"/><circle cx="51.5" cy="24.5" r="5.5"/></g>
-          </svg><h2>Acro</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
-            <p>L’acroyoga en français et en anglais&nbsp;: plus de 2&nbsp;000 figures, transitions et washing machines sourcées, des enchaînements guidés par les transitions connues, un lecteur de séance à voix haute et sa progression par rôle.</p>
-            <div class="badges"><span class="ui-badge ui-badge--outline">Acroyoga</span><span class="ui-badge ui-badge--outline">Installable</span><span class="ui-badge ui-badge--outline">Sans réseau</span><span class="ui-badge ui-badge--outline">Français et anglais</span></div>
+            <g fill="var(--sur-c)"><g transform="translate(5.93 0.43) scale(0.85) rotate(-45 32 32)"><rect x="20" y="13" width="24" height="13" rx="3.5"/><rect x="29" y="25" width="6" height="22" rx="3"/></g><rect x="18" y="49" width="28" height="6" rx="3"/></g>
+          </svg><h2>Verdict</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <p>La note IMDb des films et des séries d’une page, dans une liste ou en pastille colorée à côté de chaque titre.</p>
+            <div class="badges"><span class="ui-badge ui-badge--outline">Films et séries</span><span class="ui-badge ui-badge--outline">Extension Brave</span><span class="ui-badge ui-badge--outline">Ordinateur</span></div>
           </div>
-          <div class="scene"><div class="telephone"><div class="telephone-ecran"><img class="clair" src="apercus/acro-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/acro-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
+          <div class="scene"><div class="fenetre"><div class="fenetre-barre"><i></i><i></i><i></i><span>cine-club.exemple</span></div><div class="fenetre-ecran"><img class="clair" src="apercus/verdict-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/verdict-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
         </a>
-      </li><li class="carte carte--large" style="--c-clair: oklch(0.5 0.14 250); --c-sombre: oklch(0.8 0.104 250)">
-        <a href="https://gharel.github.io/fonte/">
+      </li><li class="carte carte--large" style="--c-clair: #22416a; --c-sombre: oklch(0.8 0.092 262)">
+        <a href="https://gharel.github.io/hometastic/">
           <div class="infos">
-            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--c)"/><g transform="translate(32 32) rotate(-35) scale(0.9) translate(-32 -32)" fill="var(--sur-c)"><rect x="18" y="29.5" width="28" height="5" rx="2.5"/><rect x="12" y="17" width="8" height="30" rx="3"/><rect x="44" y="17" width="8" height="30" rx="3"/><rect x="6.5" y="23" width="6.5" height="18" rx="2.5"/><rect x="51" y="23" width="6.5" height="18" rx="2.5"/></g></svg><h2>Fonte</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
-            <p>La musculation à la maison&nbsp;: séances guidées avec échauffement et repos minuté, 229&nbsp;exercices notés en tier list, un programme sur mesure selon votre expérience et votre temps, des statistiques et des précautions par problème de santé.</p>
-            <div class="badges"><span class="ui-badge ui-badge--outline">Musculation</span><span class="ui-badge ui-badge--outline">Installable</span><span class="ui-badge ui-badge--outline">Sans réseau</span></div>
+            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="var(--c)"/>
+            <path d="M12 33L30 18L48 33V48a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3Z" fill="var(--sur-c)"/>
+            <path d="M25 51V41a5 5 0 0 1 10 0V51Z" fill="var(--c)"/>
+            <path class="star" d="M48 8L50.2 13.8L56 16L50.2 18.2L48 24L45.8 18.2L40 16L45.8 13.8Z" fill="var(--sur-c)"/>
+            <path d="M55 25L56 27.6L58.6 28.6L56 29.6L55 32.2L54 29.6L51.4 28.6L54 27.6Z" fill="var(--sur-c)"/>
+          </svg><h2>Hometastic</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <p>L’application du foyer&nbsp;: les courses en un geste, les choses à faire sans rien oublier, la maison, les voitures et les papiers au même endroit, partagés entre téléphones.</p>
+            <div class="badges"><span class="ui-badge ui-badge--outline">Foyer</span><span class="ui-badge ui-badge--outline">Installable</span><span class="ui-badge ui-badge--outline">Sans réseau</span><span class="ui-badge ui-badge--outline">Synchronisée</span></div>
           </div>
-          <div class="scene"><div class="telephone"><div class="telephone-ecran"><img class="clair" src="apercus/fonte-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/fonte-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
+          <div class="scene"><div class="telephone"><div class="telephone-ecran"><img class="clair" src="apercus/hometastic-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/hometastic-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
+        </a>
+      </li><li class="carte carte--etroit" style="--c-clair: oklch(0.5 0.131 45); --c-sombre: oklch(0.8 0.112 45)">
+        <a href="https://gharel.github.io/cooking/">
+          <div class="infos">
+            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="var(--c)"/>
+            <g class="lid">
+              <path d="M14 27L48 19" stroke="var(--sur-c)" stroke-width="4" stroke-linecap="round"/>
+              <rect x="28.5" y="17.5" width="7" height="4.5" rx="1.5" transform="rotate(-13.2 32 19.75)" fill="var(--sur-c)"/>
+            </g>
+            <path d="M11 33H53" stroke="var(--sur-c)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M15 36H49V45a6 6 0 0 1-6 6H21a6 6 0 0 1-6-6Z" fill="var(--sur-c)"/>
+          </svg><h2>Fournée</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <p>Batch cooking&nbsp;: les plats de la semaine, les courses, puis toute la cuisine d’un coup grâce à un déroulé calculé.</p>
+            <div class="badges"><span class="ui-badge ui-badge--outline">Cuisine</span><span class="ui-badge ui-badge--outline">Installable</span><span class="ui-badge ui-badge--outline">Sans réseau</span></div>
+          </div>
+          <div class="scene"><div class="telephone"><div class="telephone-ecran"><img class="clair" src="apercus/cooking-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/cooking-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
         </a>
       </li><li class="carte carte--ecran" style="--c-clair: oklch(0.5 0.118 120); --c-sombre: oklch(0.8 0.14 120)">
         <a href="https://gharel.github.io/clean/">
@@ -373,5 +382,22 @@ a:hover .soleil { animation: soleil 2.4s var(--ease) infinite; }
   <a href="https://github.com/gharel">Code source sur GitHub</a>
 </footer>
 <script src="theme.js"></script>
+<script>
+  // Tri des cartes : par thème (ordre de la page, classes d'origine) ou A → Z (toutes en format étroit)
+  (function () {
+    var grille = document.querySelector('.grille');
+    var cartes = Array.prototype.slice.call(grille.children);
+    var classes = cartes.map(function (c) { return c.className; });
+    var boutons = document.querySelectorAll('[data-tri]');
+    function trier(mode) {
+      var liste = cartes.map(function (c, i) { return { c: c, k: classes[i] }; });
+      if (mode === 'az') liste.sort(function (x, y) { return x.c.querySelector('h2').textContent.localeCompare(y.c.querySelector('h2').textContent, 'fr'); });
+      liste.forEach(function (e) { e.c.className = mode === 'az' ? 'carte carte--etroit' : e.k; grille.appendChild(e.c); });
+      grille.classList.toggle('grille--az', mode === 'az');
+      boutons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.tri === mode ? 'true' : 'false'); });
+    }
+    boutons.forEach(function (b) { b.addEventListener('click', function () { trier(b.dataset.tri); }); });
+  })();
+</script>
 </body>
 </html>
