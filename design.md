@@ -72,6 +72,7 @@ Même clarté pour tous (0,5 en clair, 0,8 en sombre), seule la teinte H change 
 | Motifs | bois de fer, 55 (exception validée, peu saturée) | `oklch(0.5 0.06 55)` · `#7e5a42` | `oklch(0.8 0.06 55)` |
 | Acro | framboise, 340 | `oklch(0.5 0.139 340)` · `#953e7c` | `oklch(0.8 0.139 340)` |
 | Fonte | bleu franc, 250 | `oklch(0.5 0.14 250)` · `#0465af` | `oklch(0.8 0.104 250)` |
+| Set | aqua, 178 | `oklch(0.5 0.092 178)` · `#007463` | `oklch(0.8 0.14 178)` |
 
 Un nouveau projet prend une teinte à **25° au moins** des teintes ci-dessus (libres : jaune moutarde vers 90…) et **jamais de violet ni de lavande** (teintes 280 à 330, règle du skill taste). La couleur de marque sert aux boutons principaux, au lien, à l’anneau de focus, à l’icône de l’onglet actif et au fond de l’icône d’appli ; jamais en aplat de fond de page ni en dégradé.
 
