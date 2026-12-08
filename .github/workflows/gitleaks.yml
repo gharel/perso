@@ -1,0 +1,56 @@
+# Recherche de secrets (gitleaks), flux réutilisable appelé par chaque dépôt de gharel :
+#   jobs: { gitleaks: { uses: gharel/perso/.github/workflows/gitleaks.yml@<sha> } }
+# Poussée ou demande de fusion : seuls les nouveaux commits sont lus. Lancement à la main : tout l'historique.
+# Faux positif : ajouter son empreinte (ligne « Fingerprint » du rapport) dans .gitleaksignore à la racine du dépôt.
+# Les secrets sont masqués dans le rapport (--redact).
+name: Secrets (gitleaks)
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks:
+    name: Secrets (gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Installer gitleaks 8.30.1 (empreinte vérifiée)
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/gitleaks.tar.gz" \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+
+      - name: Chercher des secrets
+        env:
+          EVENEMENT: ${{ github.event_name }}
+          AVANT: ${{ github.event.before }}
+          APRES: ${{ github.sha }}
+          BASE_PR: ${{ github.event.pull_request.base.sha }}
+          TETE_PR: ${{ github.event.pull_request.head.sha }}
+          PRINCIPALE: ${{ github.event.repository.default_branch }}
+        run: |
+          plage=""
+          if [ "$EVENEMENT" = "pull_request" ]; then
+            plage="$BASE_PR..$TETE_PR"
+          elif [ "$EVENEMENT" = "push" ]; then
+            if [ -n "$AVANT" ] && ! echo "$AVANT" | grep -qE '^0+$' && git cat-file -e "$AVANT^{commit}" 2>/dev/null; then
+              plage="$AVANT..$APRES"
+            elif git rev-parse -q --verify "refs/remotes/origin/$PRINCIPALE" >/dev/null && [ "$GITHUB_REF_NAME" != "$PRINCIPALE" ]; then
+              plage="$APRES --not refs/remotes/origin/$PRINCIPALE"
+            fi
+          fi
+          echo "Commits lus : ${plage:-tout l'historique}"
+          if [ -n "$plage" ]; then
+            "$RUNNER_TEMP/gitleaks" git --redact --no-banner --verbose --log-opts="$plage" .
+          else
+            "$RUNNER_TEMP/gitleaks" git --redact --no-banner --verbose .
+          fi
