@@ -48,7 +48,7 @@ jobs:
               plage="$APRES --not refs/remotes/origin/$PRINCIPALE"
             fi
           fi
-          echo "Commits lus : ${plage:-tout l'historique}"
+          if [ -n "$plage" ]; then echo "Commits lus : $plage"; else echo "Commits lus : tout l’historique"; fi
           if [ -n "$plage" ]; then
             "$RUNNER_TEMP/gitleaks" git --redact --no-banner --verbose --log-opts="$plage" .
           else
