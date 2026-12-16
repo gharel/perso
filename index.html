@@ -97,6 +97,8 @@ h1 .point { display: inline-block; width: 0.16em; height: 0.16em; margin-left: 0
 .carte--large .icone, .carte--ecran .icone { width: 48px; height: 48px; }
 .infos h2 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
 .carte--large h2, .carte--ecran h2 { font-size: 24px; letter-spacing: -0.02em; }
+.version { margin: 3px 0 0 -4px; font-size: 13px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .infos p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted-foreground); }
 .carte--large .infos p, .carte--ecran .infos p { font-size: 15px; max-width: 42ch; }
 .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
@@ -231,7 +233,7 @@ a:hover .soleil { animation: soleil 2.4s var(--ease) infinite; }
             <g clip-path="url(#c-sun)"><circle class="soleil" cx="32" cy="38" r="13" fill="var(--sur-c)"/></g>
             <path d="M10 39H54" stroke="var(--sur-c)" stroke-width="4" stroke-linecap="round"/>
             <path d="M19 48H45" stroke="var(--sur-c)" stroke-width="4" stroke-linecap="round"/>
-          </svg><h2>Horizon</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          </svg><h2>Horizon</h2><span class="version"><span class="sr-only">version </span>0.2.0</span><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
             <p>Des pauses devant l’écran&nbsp;: regarder au loin, se lever, couper vraiment, avec du yoga de bureau illustré et de la respiration guidée.</p>
             <div class="badges"><span class="ui-badge ui-badge--outline">Bien-être</span><span class="ui-badge ui-badge--outline">Installable</span><span class="ui-badge ui-badge--outline">Sans réseau</span><span class="ui-badge ui-badge--outline">Ordinateur</span></div>
           </div>
@@ -240,7 +242,7 @@ a:hover .soleil { animation: soleil 2.4s var(--ease) infinite; }
       </li><li class="carte carte--etroit" style="--c-clair: oklch(0.5 0.14 250); --c-sombre: oklch(0.8 0.104 250)">
         <a href="https://gharel.github.io/fonte/">
           <div class="infos">
-            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--c)"/><g transform="translate(32 32) rotate(-35) scale(0.9) translate(-32 -32)" fill="var(--sur-c)"><rect x="18" y="29.5" width="28" height="5" rx="2.5"/><rect x="12" y="17" width="8" height="30" rx="3"/><rect x="44" y="17" width="8" height="30" rx="3"/><rect x="6.5" y="23" width="6.5" height="18" rx="2.5"/><rect x="51" y="23" width="6.5" height="18" rx="2.5"/></g></svg><h2>Fonte</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--c)"/><g transform="translate(32 32) rotate(-35) scale(0.9) translate(-32 -32)" fill="var(--sur-c)"><rect x="18" y="29.5" width="28" height="5" rx="2.5"/><rect x="12" y="17" width="8" height="30" rx="3"/><rect x="44" y="17" width="8" height="30" rx="3"/><rect x="6.5" y="23" width="6.5" height="18" rx="2.5"/><rect x="51" y="23" width="6.5" height="18" rx="2.5"/></g></svg><h2>Fonte</h2><span class="version"><span class="sr-only">version </span>0.2.0</span><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
             <p>La musculation à la maison&nbsp;: séances guidées avec échauffement et repos minuté, 229&nbsp;exercices notés en tier list, un programme sur mesure selon votre expérience et votre temps, des statistiques et des précautions par problème de santé.</p>
             <div class="badges"><span class="ui-badge ui-badge--outline">Musculation</span><span class="ui-badge ui-badge--outline">Installable</span><span class="ui-badge ui-badge--outline">Sans réseau</span></div>
           </div>
@@ -252,7 +254,7 @@ a:hover .soleil { animation: soleil 2.4s var(--ease) infinite; }
             <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true">
             <rect width="64" height="64" rx="14" fill="var(--c)"/>
             <g transform="translate(32 34) scale(0.9) translate(-32.5 -34)" fill="none" stroke="var(--sur-c)" stroke-width="5" stroke-linecap="round"><circle cx="13.5" cy="36" r="5.5"/><path d="M19 30.5V41.5"/><path d="M33.9 32.1A5.5 5.5 0 1 0 33.9 39.9"/><path d="M40 41.5V30.5M40 36A5.5 5.5 0 0 1 45.5 30.5"/><circle cx="51.5" cy="24.5" r="5.5"/></g>
-          </svg><h2>Acro</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          </svg><h2>Acro</h2><span class="version"><span class="sr-only">version </span>0.12.0</span><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
             <p>L’acroyoga en français et en anglais&nbsp;: plus de 2&nbsp;000 figures, transitions et washing machines sourcées, des enchaînements guidés par les transitions connues, un lecteur de séance à voix haute et sa progression par rôle.</p>
             <div class="badges"><span class="ui-badge ui-badge--outline">Acroyoga</span><span class="ui-badge ui-badge--outline">Installable</span><span class="ui-badge ui-badge--outline">Sans réseau</span><span class="ui-badge ui-badge--outline">Français et anglais</span></div>
           </div>
@@ -261,7 +263,7 @@ a:hover .soleil { animation: soleil 2.4s var(--ease) infinite; }
       </li><li class="carte carte--etroit" style="--c-clair: oklch(0.5 0.092 178); --c-sombre: oklch(0.8 0.14 178)">
         <a href="https://gharel.github.io/set/">
           <div class="infos">
-            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--c)"/><circle cx="32" cy="32" r="22" fill="var(--sur-c)"/><circle cx="32" cy="32" r="14.5" fill="none" stroke="var(--c)" stroke-width="2.5"/><circle cx="32" cy="32" r="4" fill="var(--c)"/><rect x="30.5" y="11.5" width="3" height="7" rx="1.5" fill="var(--c)"/></svg><h2>Set</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--c)"/><circle cx="32" cy="32" r="22" fill="var(--sur-c)"/><circle cx="32" cy="32" r="14.5" fill="none" stroke="var(--c)" stroke-width="2.5"/><circle cx="32" cy="32" r="4" fill="var(--c)"/><rect x="30.5" y="11.5" width="3" height="7" rx="1.5" fill="var(--c)"/></svg><h2>Set</h2><span class="version"><span class="sr-only">version </span>0.3.2</span><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
             <p>Apprendre à mixer la house et l’électro avec Serato DJ ou rekordbox&nbsp;: 24&nbsp;leçons, deux platines d’entraînement dans le navigateur, 10&nbsp;exercices notés à l’oreille, la roue harmonique et la préparation de vos sets.</p>
             <div class="badges"><span class="ui-badge ui-badge--outline">DJ</span><span class="ui-badge ui-badge--outline">Installable</span><span class="ui-badge ui-badge--outline">Sans réseau</span></div>
           </div>
@@ -270,7 +272,7 @@ a:hover .soleil { animation: soleil 2.4s var(--ease) infinite; }
       </li><li class="carte carte--ecran" style="--c-clair: oklch(0.5 0.06 55); --c-sombre: oklch(0.8 0.06 55)">
         <a href="https://gharel.github.io/motifs/">
           <div class="infos">
-            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--c)"/><path d="M13 30L21 13L29 30Z" fill="var(--sur-c)"/><circle cx="43" cy="21.5" r="8.5" fill="var(--sur-c)"/><circle cx="43" cy="21.5" r="4.4" fill="var(--c)"/><circle cx="43" cy="21.5" r="1.7" fill="var(--sur-c)"/><path d="M13 40L17 35.5L21 40L25 35.5L29 40M13 48.5L17 44L21 48.5L25 44L29 48.5" fill="none" stroke="var(--sur-c)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M43 33.5L51.5 42L43 50.5L34.5 42Z" fill="var(--sur-c)"/><path d="M43 38L47 42L43 46L39 42Z" fill="var(--c)"/></svg><h2>Motifs</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--c)"/><path d="M13 30L21 13L29 30Z" fill="var(--sur-c)"/><circle cx="43" cy="21.5" r="8.5" fill="var(--sur-c)"/><circle cx="43" cy="21.5" r="4.4" fill="var(--c)"/><circle cx="43" cy="21.5" r="1.7" fill="var(--sur-c)"/><path d="M13 40L17 35.5L21 40L25 35.5L29 40M13 48.5L17 44L21 48.5L25 44L29 48.5" fill="none" stroke="var(--sur-c)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M43 33.5L51.5 42L43 50.5L34.5 42Z" fill="var(--sur-c)"/><path d="M43 38L47 42L43 46L39 42Z" fill="var(--c)"/></svg><h2>Motifs</h2><span class="version"><span class="sr-only">version </span>0.2.0</span><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
             <p>Des motifs des Marquises, de Polynésie, de Nouvelle-Calédonie et du Vanuatu relevés dans les ouvrages anciens, chacun avec sa source, pour composer une frise, l’enrouler sur la pièce et imprimer le gabarit à l’échelle.</p>
             <div class="badges"><span class="ui-badge ui-badge--outline">Sculpture sur bois</span><span class="ui-badge ui-badge--outline">Installable</span><span class="ui-badge ui-badge--outline">Sans réseau</span><span class="ui-badge ui-badge--outline">Gabarits PDF</span></div>
           </div>
@@ -286,7 +288,7 @@ a:hover .soleil { animation: soleil 2.4s var(--ease) infinite; }
             <path d="M17 30H47A15 15 0 0 1 17 30Z" fill="var(--sur-c)"/>
             <circle cx="50.5" cy="35" r="5" fill="none" stroke="var(--sur-c)" stroke-width="4"/>
             <path d="M14 52H50" stroke="var(--sur-c)" stroke-width="4" stroke-linecap="round"/>
-          </svg><h2>Tea Time</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          </svg><h2>Tea Time</h2><span class="version"><span class="sr-only">version </span>1.0.0</span><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
             <p>L’anglais pour francophones&nbsp;: test de niveau, exercices, mini-jeux et Emma, prof vocale IA qui tourne sur l’appareil.</p>
             <div class="badges"><span class="ui-badge ui-badge--outline">Anglais</span><span class="ui-badge ui-badge--outline">Installable</span><span class="ui-badge ui-badge--outline">IA locale</span></div>
           </div>
@@ -334,7 +336,7 @@ a:hover .soleil { animation: soleil 2.4s var(--ease) infinite; }
             <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true">
             <rect width="64" height="64" rx="14" fill="var(--c)"/>
             <g fill="var(--sur-c)"><g transform="translate(5.93 0.43) scale(0.85) rotate(-45 32 32)"><rect x="20" y="13" width="24" height="13" rx="3.5"/><rect x="29" y="25" width="6" height="22" rx="3"/></g><rect x="18" y="49" width="28" height="6" rx="3"/></g>
-          </svg><h2>Verdict</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          </svg><h2>Verdict</h2><span class="version"><span class="sr-only">version </span>1.1.0</span><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
             <p>La note IMDb des films et des séries d’une page, dans une liste ou en pastille colorée à côté de chaque titre.</p>
             <div class="badges"><span class="ui-badge ui-badge--outline">Films et séries</span><span class="ui-badge ui-badge--outline">Extension Brave</span><span class="ui-badge ui-badge--outline">Ordinateur</span></div>
           </div>
@@ -349,7 +351,7 @@ a:hover .soleil { animation: soleil 2.4s var(--ease) infinite; }
             <path d="M25 51V41a5 5 0 0 1 10 0V51Z" fill="var(--c)"/>
             <path class="star" d="M48 8L50.2 13.8L56 16L50.2 18.2L48 24L45.8 18.2L40 16L45.8 13.8Z" fill="var(--sur-c)"/>
             <path d="M55 25L56 27.6L58.6 28.6L56 29.6L55 32.2L54 29.6L51.4 28.6L54 27.6Z" fill="var(--sur-c)"/>
-          </svg><h2>Hometastic</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          </svg><h2>Hometastic</h2><span class="version"><span class="sr-only">version </span>0.1.0</span><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
             <p>L’application du foyer&nbsp;: les courses en un geste, les choses à faire sans rien oublier, la maison, les voitures et les papiers au même endroit, partagés entre téléphones.</p>
             <div class="badges"><span class="ui-badge ui-badge--outline">Foyer</span><span class="ui-badge ui-badge--outline">Installable</span><span class="ui-badge ui-badge--outline">Sans réseau</span><span class="ui-badge ui-badge--outline">Synchronisée</span></div>
           </div>
@@ -366,7 +368,7 @@ a:hover .soleil { animation: soleil 2.4s var(--ease) infinite; }
             </g>
             <path d="M11 33H53" stroke="var(--sur-c)" stroke-width="4" stroke-linecap="round"/>
             <path d="M15 36H49V45a6 6 0 0 1-6 6H21a6 6 0 0 1-6-6Z" fill="var(--sur-c)"/>
-          </svg><h2>Fournée</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          </svg><h2>Fournée</h2><span class="version"><span class="sr-only">version </span>1.7.1</span><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
             <p>Batch cooking&nbsp;: les plats de la semaine, les courses, puis toute la cuisine d’un coup grâce à un déroulé calculé.</p>
             <div class="badges"><span class="ui-badge ui-badge--outline">Cuisine</span><span class="ui-badge ui-badge--outline">Installable</span><span class="ui-badge ui-badge--outline">Sans réseau</span></div>
           </div>
@@ -375,7 +377,7 @@ a:hover .soleil { animation: soleil 2.4s var(--ease) infinite; }
       </li><li class="carte carte--etroit" style="--c-clair: oklch(0.5 0.14 22); --c-sombre: oklch(0.8 0.1 22)">
         <a href="https://gharel.github.io/braise/">
           <div class="infos">
-            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--c)"/><g transform="translate(-0.5 -4)"><path d="M27 55c-8.8 0-14.5-6.3-14.5-14.2c0-6.3 3.6-10.4 6.3-14.4c1.9-2.8 3.1-6 2.9-10.4c5.3 3 8.6 7.7 9.4 13c1.6-1.6 2.5-3.9 2.6-6.6c4.9 4.3 8.3 10.2 8.3 17.4C42 48.7 36 55 27 55z" fill="var(--sur-c)"/><path d="M41.5 55.5c-6.6 0-11-4.8-11-10.6c0-4.6 2.6-7.6 4.6-10.6c1.4-2.1 2.3-4.4 2.2-7.6c4 2.3 6.4 5.8 7 9.7c1.2-1.2 1.9-2.9 2-4.9c3.6 3.2 6.2 7.6 6.2 13c0 6.2-4.4 11-11 11z" fill="var(--sur-c)" stroke="var(--c)" stroke-width="3" stroke-linejoin="round"/></g></svg><h2>Braise</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--c)"/><g transform="translate(-0.5 -4)"><path d="M27 55c-8.8 0-14.5-6.3-14.5-14.2c0-6.3 3.6-10.4 6.3-14.4c1.9-2.8 3.1-6 2.9-10.4c5.3 3 8.6 7.7 9.4 13c1.6-1.6 2.5-3.9 2.6-6.6c4.9 4.3 8.3 10.2 8.3 17.4C42 48.7 36 55 27 55z" fill="var(--sur-c)"/><path d="M41.5 55.5c-6.6 0-11-4.8-11-10.6c0-4.6 2.6-7.6 4.6-10.6c1.4-2.1 2.3-4.4 2.2-7.6c4 2.3 6.4 5.8 7 9.7c1.2-1.2 1.9-2.9 2-4.9c3.6 3.2 6.2 7.6 6.2 13c0 6.2-4.4 11-11 11z" fill="var(--sur-c)" stroke="var(--c)" stroke-width="3" stroke-linejoin="round"/></g></svg><h2>Braise</h2><span class="version"><span class="sr-only">version </span>0.8.3</span><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
             <p>Pour pimenter la vie de couple&nbsp;: 80&nbsp;positions, les pièces de la maison et des lieux à cocher, une roue qui tire au hasard sans jamais proposer ce que l’un refuse, des mini-jeux, des défis, des badges et des histoires érotiques. Code et sortie rapide pour la discrétion.</p>
             <div class="badges"><span class="ui-badge ui-badge--outline">Pour adultes</span><span class="ui-badge ui-badge--outline">Installable</span><span class="ui-badge ui-badge--outline">Sans réseau</span></div>
           </div>
@@ -384,7 +386,7 @@ a:hover .soleil { animation: soleil 2.4s var(--ease) infinite; }
       </li><li class="carte carte--large" style="--c-clair: oklch(0.5 0.118 120); --c-sombre: oklch(0.8 0.14 120)">
         <a href="https://gharel.github.io/clean/">
           <div class="infos">
-            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--c)"/><path d="M30 34V16A18 18 0 1 0 48 34Z" fill="var(--sur-c)"/><path d="M34 30V12a18 18 0 0 1 18 18Z" fill="var(--sur-c)"/></svg><h2>Clean</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--c)"/><path d="M30 34V16A18 18 0 1 0 48 34Z" fill="var(--sur-c)"/><path d="M34 30V12a18 18 0 0 1 18 18Z" fill="var(--sur-c)"/></svg><h2>Clean</h2><span class="version"><span class="sr-only">version </span>0.15.1</span><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
             <p>Le disque du PC en clair&nbsp;: ce qui le remplit (modèles d’IA, caches, builds), ce qui se vide en toute sécurité, les programmes et leurs restes, la vitesse et le démarrage. Tout passe par la corbeille, rien n’est envoyé.</p>
             <div class="badges"><span class="ui-badge ui-badge--outline">Entretien du PC</span><span class="ui-badge ui-badge--outline">Windows 11</span><span class="ui-badge ui-badge--outline">Sans réseau</span><span class="ui-badge ui-badge--outline">Ordinateur</span></div>
           </div>
@@ -393,7 +395,7 @@ a:hover .soleil { animation: soleil 2.4s var(--ease) infinite; }
       </li><li class="carte carte--etroit" style="--c-clair: oklch(0.5 0.103 97); --c-sombre: oklch(0.8 0.14 97)">
         <a href="https://gharel.github.io/reflet/">
           <div class="infos">
-            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="reflet-m"><ellipse cx="32" cy="32" rx="14" ry="19"/></clipPath></defs><rect width="64" height="64" rx="14" fill="var(--c)"/><ellipse cx="32" cy="32" rx="16.5" ry="21.5" fill="none" stroke="var(--sur-c)" stroke-width="4"/><g clip-path="url(#reflet-m)" fill="var(--sur-c)"><circle cx="32" cy="28" r="6.5"/><path d="M18 54c0-9 6.3-15 14-15s14 6 14 15z"/></g></svg><h2>Reflet</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="reflet-m"><ellipse cx="32" cy="32" rx="14" ry="19"/></clipPath></defs><rect width="64" height="64" rx="14" fill="var(--c)"/><ellipse cx="32" cy="32" rx="16.5" ry="21.5" fill="none" stroke="var(--sur-c)" stroke-width="4"/><g clip-path="url(#reflet-m)" fill="var(--sur-c)"><circle cx="32" cy="28" r="6.5"/><path d="M18 54c0-9 6.3-15 14-15s14 6 14 15z"/></g></svg><h2>Reflet</h2><span class="version"><span class="sr-only">version </span>2.6.0</span><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
             <p>Ce que le web montre de vous&nbsp;: fuites de données, pages et PDF avec vos coordonnées, courriers de retrait. Et la fiche d’une entreprise ou d’un site avant de payer.</p>
             <div class="badges"><span class="ui-badge ui-badge--outline">Vie privée</span><span class="ui-badge ui-badge--outline">Windows 11</span><span class="ui-badge ui-badge--outline">Ordinateur</span></div>
           </div>
@@ -402,7 +404,7 @@ a:hover .soleil { animation: soleil 2.4s var(--ease) infinite; }
       </li><li class="carte carte--etroit" style="--c-clair: oklch(0.5 0.102 92); --c-sombre: oklch(0.8 0.14 92)">
         <a href="https://gharel.github.io/boussole/">
           <div class="infos">
-            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--c)"/><g transform="translate(0 -2.2)"><path d="M9 37v4.5a23 10 0 0 0 46 0V37a23 10 0 0 1-46 0Z" fill="var(--sur-c)"/><path d="M9 45v4.5a23 10 0 0 0 46 0V45a23 10 0 0 1-46 0Z" fill="var(--sur-c)"/><ellipse cx="32" cy="25" rx="23" ry="16" fill="var(--sur-c)"/><g transform="translate(32 25) scale(1 .7) rotate(42)"><path d="M0-19.5L6.6 0L0 19.5L-6.6 0Z" fill="var(--c)"/><path d="M0 12.2L3.4 2.2H-3.4Z" fill="var(--sur-c)"/></g></g></svg><h2>Boussole</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--c)"/><g transform="translate(0 -2.2)"><path d="M9 37v4.5a23 10 0 0 0 46 0V37a23 10 0 0 1-46 0Z" fill="var(--sur-c)"/><path d="M9 45v4.5a23 10 0 0 0 46 0V45a23 10 0 0 1-46 0Z" fill="var(--sur-c)"/><ellipse cx="32" cy="25" rx="23" ry="16" fill="var(--sur-c)"/><g transform="translate(32 25) scale(1 .7) rotate(42)"><path d="M0-19.5L6.6 0L0 19.5L-6.6 0Z" fill="var(--c)"/><path d="M0 12.2L3.4 2.2H-3.4Z" fill="var(--sur-c)"/></g></g></svg><h2>Boussole</h2><span class="version"><span class="sr-only">version </span>0.3.1</span><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
             <p>Comprendre les placements avec 20&nbsp;ans de vrais cours&nbsp;: 24&nbsp;leçons faciles à lire, actions, obligations, or et bitcoin en dollar, euro et XPF, des comparaisons et des scénarios rejoués dans le passé.</p>
             <div class="badges"><span class="ui-badge ui-badge--outline">Placements</span><span class="ui-badge ui-badge--outline">Installable</span><span class="ui-badge ui-badge--outline">Sans réseau</span></div>
           </div>
@@ -411,7 +413,7 @@ a:hover .soleil { animation: soleil 2.4s var(--ease) infinite; }
       </li><li class="carte carte--large" style="--c-clair: oklch(0.205 0 0); --c-sombre: oklch(0.922 0 0)">
         <a href="https://gharel.github.io/cortex/">
           <div class="infos">
-            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--c)"/><path fill="var(--sur-c)" d="M17 26a15 15 0 0 1 30 0v12H17Z"/><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="var(--sur-c)" stroke-width="6.5" d="M20.500 35c0 7-2.500 10-8.500 10M28.200 37c0 8-1.700 13-7.200 15M43.500 35c0 7 2.500 10 8.500 10M35.800 37c0 8 1.700 13 7.200 15"/><g fill="var(--c)"><circle cx="26" cy="27" r="3"/><circle cx="38" cy="27" r="3"/></g></svg><h2>Cortex</h2><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--c)"/><path fill="var(--sur-c)" d="M17 26a15 15 0 0 1 30 0v12H17Z"/><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="var(--sur-c)" stroke-width="6.5" d="M20.500 35c0 7-2.500 10-8.500 10M28.200 37c0 8-1.700 13-7.200 15M43.500 35c0 7 2.500 10 8.500 10M35.800 37c0 8 1.700 13 7.200 15"/><g fill="var(--c)"><circle cx="26" cy="27" r="3"/><circle cx="38" cy="27" r="3"/></g></svg><h2>Cortex</h2><span class="version"><span class="sr-only">version </span>0.2.0</span><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
             <p>Un second cerveau en fichiers Markdown&nbsp;: notes, voix, dessins et photos reliés entre eux, tâches et rappels, et l’IA de votre choix pour s’y retrouver.</p>
             <div class="badges"><span class="ui-badge ui-badge--outline">Notes</span><span class="ui-badge ui-badge--outline">Installable</span><span class="ui-badge ui-badge--outline">Windows 11</span></div>
           </div>

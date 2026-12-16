@@ -43,6 +43,6 @@ Page d'index de mes projets perso : petits outils web gratuits et sans compte.
 
 ## Ajouter un projet
 
-Copier un bloc `<li class="carte …">` de la grille dans `index.html` : lien, couleurs `--c-clair` et `--c-sombre` (la marque de l’appli, `design.md` § 3.2), icône, nom, description, étiquettes, et deux captures `apercus/<dossier>-light.webp` et `-dark.webp` (390 × 844 à 2x, réduites à 440 px). Mettre à jour le chiffre « applis », la description et `og:description`. Ajouter l’icône dans `socle/icones/`.
+Copier un bloc `<li class="carte …">` de la grille dans `index.html` : lien, couleurs `--c-clair` et `--c-sombre` (la marque de l’appli, `design.md` § 3.2), icône, nom, numéro de version publié (`<span class="version">`, absent si l’appli n’en a pas), description, étiquettes, et deux captures `apercus/<dossier>-light.webp` et `-dark.webp` (390 × 844 à 2x, réduites à 440 px). Mettre à jour le chiffre « applis », la description et `og:description`. Ajouter l’icône dans `socle/icones/`.
 
 Chaque push sur `main` met la page à jour sur GitHub Pages, par le workflow `.github/workflows/publier.yml`. Il ne publie que les fichiers de sa liste blanche (`index.html`, `theme.js`, `logo.svg`, `apple-touch-icon.png`, `socle/socle-shadcn.css`, `polices/`, `apercus/`) : un nouveau fichier du site s’ajoute à sa liste.
