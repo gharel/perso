@@ -13,7 +13,7 @@
 <meta name="referrer" content="same-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projets perso · Guillaume Harel</title>
-<meta name="description" content="Seize petits outils gratuits et sans compte&nbsp;: Hometastic, Fournée, Horizon, Tea Time, Piscine, Bacchus, Verdict, Motifs, Acro, Fonte, Clean, Set, Braise, Reflet, Boussole, Cortex.">
+<meta name="description" content="Dix-sept petits outils gratuits et sans compte&nbsp;: Hometastic, Fournée, Horizon, Tea Time, Piscine, Bacchus, Verdict, Motifs, Acro, Fonte, Clean, Set, Braise, Reflet, Boussole, Quintet, Cortex.">
 <meta name="color-scheme" content="light dark">
 <!-- La page a son propre thème sombre : on bloque les « modes nuit » forcés (Dark Reader, mode nuit de Brave iOS). -->
 <meta name="darkreader-lock">
@@ -22,7 +22,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="Projets perso · Guillaume Harel">
-<meta property="og:description" content="Seize petits outils gratuits et sans compte&nbsp;: Hometastic, Fournée, Horizon, Tea Time, Piscine, Bacchus, Verdict, Motifs, Acro, Fonte, Clean, Set, Braise, Reflet, Boussole, Cortex.">
+<meta property="og:description" content="Dix-sept petits outils gratuits et sans compte&nbsp;: Hometastic, Fournée, Horizon, Tea Time, Piscine, Bacchus, Verdict, Motifs, Acro, Fonte, Clean, Set, Braise, Reflet, Boussole, Quintet, Cortex.">
 <meta property="og:type" content="website">
 <script>
   // Thème commun aux outils de gharel.github.io : choix explicite posé avant l'affichage
@@ -143,11 +143,11 @@ h1 .point { display: inline-block; width: 0.16em; height: 0.16em; margin-left: 0
 }
 /* Deux colonnes : une carte étroite qui resterait seule sur sa ligne (Fournée avant Horizon, la dernière) prend toute la largeur */
 @media (min-width: 641px) and (max-width: 960px) {
-  .carte--etroit:has(+ :is(.carte--ecran, .carte--large)), .carte--etroit:last-child { grid-column: 1 / -1; }
-  :is(.carte--etroit:has(+ :is(.carte--ecran, .carte--large)), .carte--etroit:last-child) > a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
-  :is(.carte--etroit:has(+ :is(.carte--ecran, .carte--large)), .carte--etroit:last-child) .infos { padding: 28px; justify-content: center; }
-  :is(.carte--etroit:has(+ :is(.carte--ecran, .carte--large)), .carte--etroit:last-child) .badges { margin-top: 4px; }
-  :is(.carte--etroit:has(+ :is(.carte--ecran, .carte--large)), .carte--etroit:last-child) .scene { order: 0; height: 100%; min-height: 300px; border-bottom: 0; border-left: 1px solid var(--border); }
+  .carte--etroit:has(+ :is(.carte--ecran, .carte--large)), .carte--etroit:last-child:not(.carte--paire) { grid-column: 1 / -1; }
+  :is(.carte--etroit:has(+ :is(.carte--ecran, .carte--large)), .carte--etroit:last-child:not(.carte--paire)) > a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  :is(.carte--etroit:has(+ :is(.carte--ecran, .carte--large)), .carte--etroit:last-child:not(.carte--paire)) .infos { padding: 28px; justify-content: center; }
+  :is(.carte--etroit:has(+ :is(.carte--ecran, .carte--large)), .carte--etroit:last-child:not(.carte--paire)) .badges { margin-top: 4px; }
+  :is(.carte--etroit:has(+ :is(.carte--ecran, .carte--large)), .carte--etroit:last-child:not(.carte--paire)) .scene { order: 0; height: 100%; min-height: 300px; border-bottom: 0; border-left: 1px solid var(--border); }
 }
 @media (max-width: 640px) {
   .grille { grid-template-columns: 1fr; }
@@ -218,9 +218,9 @@ a:hover .soleil { animation: soleil 2.4s var(--ease) infinite; }
 <main>
   <section class="wrap heros" aria-labelledby="titre">
     <h1 id="titre" class="entree">Projets perso<span class="point" aria-hidden="true"></span></h1>
-    <p class="chapeau entree" style="--i: 1">Seize petits outils pour le quotidien&nbsp;: tenir le foyer, cuisiner la semaine d’avance, faire de vraies pauses devant l’écran, progresser en anglais, entretenir sa piscine, estimer son alcoolémie, voir la note des films d’une page, sculpter des motifs du Pacifique, pratiquer l’acroyoga, se muscler à la maison, apprendre à mixer, pimenter la vie de couple, garder un PC léger, comprendre les placements et retrouver ses notes.</p>
+    <p class="chapeau entree" style="--i: 1">Dix-sept petits outils pour le quotidien&nbsp;: tenir le foyer, cuisiner la semaine d’avance, faire de vraies pauses devant l’écran, progresser en anglais, entretenir sa piscine, estimer son alcoolémie, voir la note des films d’une page, sculpter des motifs du Pacifique, pratiquer l’acroyoga, se muscler à la maison, apprendre à mixer, pimenter la vie de couple, garder un PC léger, comprendre les placements, retenir l’essentiel d’un livre et retrouver ses notes.</p>
     <ul class="chiffres entree" style="--i: 2" aria-label="En bref">
-      <li><strong>16</strong><span>applis</span></li>
+      <li><strong>17</strong><span>applis</span></li>
       <li><strong>0&nbsp;€</strong><span>gratuites</span></li>
       <li><strong>0</strong><span>compte à créer</span></li>
       <li><strong>1</strong><span>navigateur suffit</span></li>
@@ -419,7 +419,16 @@ a:hover .soleil { animation: soleil 2.4s var(--ease) infinite; }
           </div>
           <div class="scene"><div class="fenetre"><div class="fenetre-barre"><i></i><i></i><i></i><span>gharel.github.io/boussole</span></div><div class="fenetre-ecran"><img class="clair" src="apercus/boussole-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/boussole-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
         </a>
-      </li><li class="carte carte--large" style="--c-clair: oklch(0.205 0 0); --c-sombre: oklch(0.922 0 0)">
+      </li><li class="carte carte--etroit" style="--c-clair: oklch(0.5 0.12 137); --c-sombre: oklch(0.8 0.14 137)">
+        <a href="https://gharel.github.io/quintet/">
+          <div class="infos">
+            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--c)"/><g fill="var(--sur-c)" transform="translate(-.8 0)"><rect x="9" y="16" width="7" height="36" rx="2"/><rect x="18.500" y="22" width="7" height="30" rx="2"/><rect x="28" y="12" width="7" height="40" rx="2"/><rect x="37.500" y="20" width="7" height="32" rx="2"/><rect x="47" y="15.500" width="7" height="36" rx="2" transform="rotate(-9 50.500 52) translate(3 0)"/></g></svg><h2>Quintet</h2><span class="version"><span class="sr-only">version </span>0.1.0</span><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <p>Des livres résumés en 5&nbsp;idées et 5&nbsp;schémas, à lire en 3&nbsp;minutes&nbsp;: développement personnel, productivité, management. Les limites de chaque livre, des révisions espacées et un carnet.</p>
+            <div class="badges"><span class="ui-badge ui-badge--outline">Lecture</span><span class="ui-badge ui-badge--outline">Installable</span><span class="ui-badge ui-badge--outline">Sans réseau</span></div>
+          </div>
+          <div class="scene"><div class="telephone"><div class="telephone-ecran"><img class="clair" src="apercus/quintet-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/quintet-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
+        </a>
+      </li><li class="carte carte--etroit carte--paire" style="--c-clair: oklch(0.205 0 0); --c-sombre: oklch(0.922 0 0)">
         <a href="https://gharel.github.io/cortex/">
           <div class="infos">
             <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--c)"/><path fill="var(--sur-c)" d="M17 26a15 15 0 0 1 30 0v12H17Z"/><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="var(--sur-c)" stroke-width="6.5" d="M20.500 35c0 7-2.500 10-8.500 10M28.200 37c0 8-1.700 13-7.200 15M43.500 35c0 7 2.500 10 8.500 10M35.800 37c0 8 1.700 13 7.200 15"/><g fill="var(--c)"><circle cx="26" cy="27" r="3"/><circle cx="38" cy="27" r="3"/></g></svg><h2>Cortex</h2><span class="version"><span class="sr-only">version </span>0.2.0</span><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
