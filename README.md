@@ -42,6 +42,8 @@ Page d'index de mes projets perso : petits outils web gratuits et sans compte.
 
 `socle/maj.ts` est le fichier maître des mises à jour des applis installables (recherche au lancement, au retour dans l’appli et à la demande ; rechargement choisi par l’utilisateur). Copie identique dans Acro (`src/lib/`), Set, Fonte, Braise, Fournée, Hometastic (`src/app/`), Horizon, Motifs et Bacchus (`src/`) : une modification se fait ici, puis se recopie (vérifier avec `cmp`). Non publié.
 
+`socle/fiches.ts` est le fichier maître du passage d’une fiche à l’autre dans les bibliothèques (`allerEnHaut` : la fiche s’ouvre en haut, même après un défilement par inertie sur iPhone ; `suivreBalayage` : fiche précédente ou suivante par balayage horizontal ou flèches du clavier, hors zones de saisie et de dessin). Copie identique dans Acro (`src/lib/`), Braise et Fonte (`src/app/`) et Motifs (`src/`) : une modification se fait ici, puis se recopie (vérifier avec `cmp`). Non publié.
+
 ## Ajouter un projet
 
 Copier un bloc `<li class="carte …">` de la grille dans `index.html` : lien, couleurs `--c-clair` et `--c-sombre` (la marque de l’appli, `design.md` § 3.2), icône, nom, numéro de version publié (`<span class="version">`, absent si l’appli n’en a pas), description, étiquettes, et deux captures `apercus/<dossier>-light.webp` et `-dark.webp` (390 × 844 à 2x, réduites à 440 px). Mettre à jour le chiffre « applis », la description et `og:description`. Ajouter l’icône dans `socle/icones/`.
