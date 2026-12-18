@@ -13,7 +13,7 @@
 <meta name="referrer" content="same-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projets perso · Guillaume Harel</title>
-<meta name="description" content="Dix-sept petits outils gratuits et sans compte&nbsp;: Hometastic, Fournée, Horizon, Tea Time, Piscine, Bacchus, Verdict, Motifs, Acro, Fonte, Clean, Set, Braise, Reflet, Boussole, Quintet, Cortex.">
+<meta name="description" content="Dix-huit petits outils gratuits et sans compte&nbsp;: Hometastic, Fournée, Horizon, Tea Time, Piscine, Bacchus, Verdict, Motifs, Acro, Fonte, Clean, Set, Braise, Reflet, Boussole, Quintet, Cortex, Jarvis.">
 <meta name="color-scheme" content="light dark">
 <!-- La page a son propre thème sombre : on bloque les « modes nuit » forcés (Dark Reader, mode nuit de Brave iOS). -->
 <meta name="darkreader-lock">
@@ -22,7 +22,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="Projets perso · Guillaume Harel">
-<meta property="og:description" content="Dix-sept petits outils gratuits et sans compte&nbsp;: Hometastic, Fournée, Horizon, Tea Time, Piscine, Bacchus, Verdict, Motifs, Acro, Fonte, Clean, Set, Braise, Reflet, Boussole, Quintet, Cortex.">
+<meta property="og:description" content="Dix-huit petits outils gratuits et sans compte&nbsp;: Hometastic, Fournée, Horizon, Tea Time, Piscine, Bacchus, Verdict, Motifs, Acro, Fonte, Clean, Set, Braise, Reflet, Boussole, Quintet, Cortex, Jarvis.">
 <meta property="og:type" content="website">
 <script>
   // Thème commun aux outils de gharel.github.io : choix explicite posé avant l'affichage
@@ -141,13 +141,13 @@ h1 .point { display: inline-block; width: 0.16em; height: 0.16em; margin-left: 0
   .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .carte--large, .carte--ecran { grid-column: 1 / -1; }
 }
-/* Deux colonnes : une carte étroite qui resterait seule sur sa ligne (Fournée avant Horizon, la dernière) prend toute la largeur */
+/* Deux colonnes : une carte étroite qui resterait seule sur sa ligne (Set avant Motifs, la dernière) prend toute la largeur ; carte--paire l’en dispense quand elle a une voisine (Cortex avant Jarvis) */
 @media (min-width: 641px) and (max-width: 960px) {
-  .carte--etroit:has(+ :is(.carte--ecran, .carte--large)), .carte--etroit:last-child:not(.carte--paire) { grid-column: 1 / -1; }
-  :is(.carte--etroit:has(+ :is(.carte--ecran, .carte--large)), .carte--etroit:last-child:not(.carte--paire)) > a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
-  :is(.carte--etroit:has(+ :is(.carte--ecran, .carte--large)), .carte--etroit:last-child:not(.carte--paire)) .infos { padding: 28px; justify-content: center; }
-  :is(.carte--etroit:has(+ :is(.carte--ecran, .carte--large)), .carte--etroit:last-child:not(.carte--paire)) .badges { margin-top: 4px; }
-  :is(.carte--etroit:has(+ :is(.carte--ecran, .carte--large)), .carte--etroit:last-child:not(.carte--paire)) .scene { order: 0; height: 100%; min-height: 300px; border-bottom: 0; border-left: 1px solid var(--border); }
+  .carte--etroit:not(.carte--paire):has(+ :is(.carte--ecran, .carte--large)), .carte--etroit:last-child:not(.carte--paire) { grid-column: 1 / -1; }
+  :is(.carte--etroit:not(.carte--paire):has(+ :is(.carte--ecran, .carte--large)), .carte--etroit:last-child:not(.carte--paire)) > a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  :is(.carte--etroit:not(.carte--paire):has(+ :is(.carte--ecran, .carte--large)), .carte--etroit:last-child:not(.carte--paire)) .infos { padding: 28px; justify-content: center; }
+  :is(.carte--etroit:not(.carte--paire):has(+ :is(.carte--ecran, .carte--large)), .carte--etroit:last-child:not(.carte--paire)) .badges { margin-top: 4px; }
+  :is(.carte--etroit:not(.carte--paire):has(+ :is(.carte--ecran, .carte--large)), .carte--etroit:last-child:not(.carte--paire)) .scene { order: 0; height: 100%; min-height: 300px; border-bottom: 0; border-left: 1px solid var(--border); }
 }
 @media (max-width: 640px) {
   .grille { grid-template-columns: 1fr; }
@@ -218,9 +218,9 @@ a:hover .soleil { animation: soleil 2.4s var(--ease) infinite; }
 <main>
   <section class="wrap heros" aria-labelledby="titre">
     <h1 id="titre" class="entree">Projets perso<span class="point" aria-hidden="true"></span></h1>
-    <p class="chapeau entree" style="--i: 1">Dix-sept petits outils pour le quotidien&nbsp;: tenir le foyer, cuisiner la semaine d’avance, faire de vraies pauses devant l’écran, progresser en anglais, entretenir sa piscine, estimer son alcoolémie, voir la note des films d’une page, sculpter des motifs du Pacifique, pratiquer l’acroyoga, se muscler à la maison, apprendre à mixer, pimenter la vie de couple, garder un PC léger, comprendre les placements, retenir l’essentiel d’un livre et retrouver ses notes.</p>
+    <p class="chapeau entree" style="--i: 1">Dix-huit petits outils pour le quotidien&nbsp;: tenir le foyer, cuisiner la semaine d’avance, faire de vraies pauses devant l’écran, progresser en anglais, entretenir sa piscine, estimer son alcoolémie, voir la note des films d’une page, sculpter des motifs du Pacifique, pratiquer l’acroyoga, se muscler à la maison, apprendre à mixer, pimenter la vie de couple, garder un PC léger, comprendre les placements, retenir l’essentiel d’un livre, retrouver ses notes et parler à un assistant qui reste sur l’appareil.</p>
     <ul class="chiffres entree" style="--i: 2" aria-label="En bref">
-      <li><strong>17</strong><span>applis</span></li>
+      <li><strong>18</strong><span>applis</span></li>
       <li><strong>0&nbsp;€</strong><span>gratuites</span></li>
       <li><strong>0</strong><span>compte à créer</span></li>
       <li><strong>1</strong><span>navigateur suffit</span></li>
@@ -437,6 +437,15 @@ a:hover .soleil { animation: soleil 2.4s var(--ease) infinite; }
           </div>
           <div class="scene"><div class="telephone"><div class="telephone-ecran"><img class="clair" src="apercus/cortex-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/cortex-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
         </a>
+      </li><li class="carte carte--ecran" style="--c-clair: oklch(0.5 0.088 215); --c-sombre: oklch(0.8 0.14 215)">
+        <a href="https://gharel.github.io/jarvis/">
+          <div class="infos">
+            <div class="infos-tete"><svg class="icone" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--c)"/><circle cx="32" cy="32" r="19" fill="none" stroke="var(--sur-c)" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="27.79 12" transform="rotate(-81 32 32)"/><circle cx="32" cy="32" r="8.5" fill="var(--sur-c)"/></svg><h2>Jarvis</h2><span class="version"><span class="sr-only">version </span>0.1.0</span><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            <p>Un assistant vocal qui tourne en entier sur votre appareil&nbsp;: minuteurs, rappels, notes, calculs et sites à la voix ou au clavier, et un modèle de langage pour le reste. Rien n’est envoyé, et rien ne se charge avant d’être utile.</p>
+            <div class="badges"><span class="ui-badge ui-badge--outline">Assistant vocal</span><span class="ui-badge ui-badge--outline">IA locale</span><span class="ui-badge ui-badge--outline">Installable</span><span class="ui-badge ui-badge--outline">Sans réseau</span></div>
+          </div>
+          <div class="scene"><div class="telephone"><div class="telephone-ecran"><img class="clair" src="apercus/jarvis-light.webp" alt="" loading="lazy" decoding="async"><img class="sombre" src="apercus/jarvis-dark.webp" alt="" loading="lazy" decoding="async"></div></div></div>
+        </a>
       </li>
     </ul>
   </section>
@@ -457,7 +466,8 @@ a:hover .soleil { animation: soleil 2.4s var(--ease) infinite; }
     function trier(mode) {
       var liste = cartes.map(function (c, i) { return { c: c, k: classes[i] }; });
       if (mode === 'az') liste.sort(function (x, y) { return x.c.querySelector('h2').textContent.localeCompare(y.c.querySelector('h2').textContent, 'fr'); });
-      liste.forEach(function (e) { e.c.className = mode === 'az' ? 'carte carte--etroit' : e.k; grille.appendChild(e.c); });
+      // A → Z : en nombre pair, la dernière carte a une voisine en deux colonnes (carte--paire : elle ne s'élargit pas)
+      liste.forEach(function (e, i) { e.c.className = mode === 'az' ? 'carte carte--etroit' + (i === liste.length - 1 && liste.length % 2 === 0 ? ' carte--paire' : '') : e.k; grille.appendChild(e.c); });
       grille.classList.toggle('grille--az', mode === 'az');
       boutons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.tri === mode ? 'true' : 'false'); });
     }

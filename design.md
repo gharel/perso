@@ -77,6 +77,7 @@ Même clarté pour tous (0,5 en clair, 0,8 en sombre), seule la teinte H change 
 | Reflet | laiton, 97 (écart validé : 22° de Verdict) | `oklch(0.5 0.103 97)` · `#746300` | `oklch(0.8 0.14 97)` |
 | Braise | rouge braise, 22 (écart validé : 17° de Bacchus) | `oklch(0.5 0.14 22)` · `#a43a3d` | `oklch(0.8 0.1 22)` |
 | Quintet | vert fougère, 137 (écart validé avec la maquette : 17° de Clean, 18° de Tea Time) | `oklch(0.5 0.12 137)` · `#3f7031` | `oklch(0.8 0.14 137)` |
+| Jarvis | cyan, 215 (à 15° de Horizon et de Piscine : écart à valider, choisi en autonomie le 19 décembre 2026) | `oklch(0.5 0.088 215)` · `#016f82` | `oklch(0.8 0.14 215)` |
 | Cortex | noir du socle, sans teinte (exception validée) | `#171717` | `#e5e5e5` |
 
 Un nouveau projet prend une teinte à **25° au moins** des teintes ci-dessus (il n’en reste presque plus : valider l’écart) et **jamais de violet ni de lavande** (teintes 280 à 330, règle du skill taste). La couleur de marque sert aux boutons principaux, au lien, à l’anneau de focus, à l’icône de l’onglet actif et au fond de l’icône d’appli ; jamais en aplat de fond de page ni en dégradé.
